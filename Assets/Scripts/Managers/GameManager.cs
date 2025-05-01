@@ -1,16 +1,41 @@
 using UnityEngine;
 
+/*
+ * CLASS NAME: GameManager
+ * 
+ * Description: Handles the overall state of the game
+ *
+ * Base Class: 
+ *              
+ * Notes: 
+ * 
+ * Author: PsychoLucidia
+ */
+
 public class GameManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public static GameManager Instance;
+
+    private void Awake()
     {
-        
+        if (Instance != null) { Destroy(this); return; }
+        Instance = this;
+        DontDestroyOnLoad(this);
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+
+}
+
+public enum GameState
+{
+    Menu,
+    Game,
+    Pause,
+    GameOver
+}
+
+public enum PauseState
+{
+    Paused,
+    Unpaused
 }

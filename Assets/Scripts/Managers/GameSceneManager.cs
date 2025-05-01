@@ -3,15 +3,17 @@ using UnityEngine.SceneManagement;
 
 public class GameSceneManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public static GameSceneManager Instance;
+
+    void Awake()
     {
-        
+        SingletonInit();   
     }
 
-    // Update is called once per frame
-    void Update()
+    void SingletonInit()
     {
-        
+        if (Instance != null) { Destroy(this); return; }
+        Instance = this;
+        DontDestroyOnLoad(this);
     }
 }

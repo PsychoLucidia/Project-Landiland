@@ -7,6 +7,8 @@ public class EventsManager : MonoBehaviour
     void Awake()
     {
         ClassInitialization();
+
+        
     }
 
     /// <summary>
