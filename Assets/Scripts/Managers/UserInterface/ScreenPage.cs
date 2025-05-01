@@ -10,11 +10,15 @@ public class ScreenPage : MonoBehaviour
 
     public void OpenPage()
     {
+        _pageRoot.SetActive(true);
         PageAnimator pageAnimator = _pageRoot.GetComponent<PageAnimator>();
+        pageAnimator.OpenAnimation();
+        
+
     }
 
     public void ClosePage()
     {
-
+        
     }
 }

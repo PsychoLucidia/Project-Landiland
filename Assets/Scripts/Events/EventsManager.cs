@@ -4,11 +4,13 @@ public class EventsManager : MonoBehaviour
 {
     public static EventsManager Instance;
 
+    public GameEvents gameEvents;
+
     void Awake()
     {
         ClassInitialization();
 
-        
+        gameEvents = new GameEvents();
     }
 
     /// <summary>

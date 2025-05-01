@@ -12,4 +12,7 @@ public abstract class BaseUIAnimator : MonoBehaviour
         canvasGroup = GetComponent<CanvasGroup>();
         originalPositionOnAwake = rectTransform.anchoredPosition;
     }
+
+    public abstract void Open();
+    public abstract void Close();
 }
