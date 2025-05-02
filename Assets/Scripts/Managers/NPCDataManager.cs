@@ -7,8 +7,7 @@ public class NPCDataManager : MonoBehaviour
 
     [SerializeField] RaceData[] _raceData;
     [SerializeField] LikeData[] _likeData;
-    [SerializeField] SexualityData[] _sexualityData;
-    [SerializeField] string[] _preferredBodyTypes;
+    [SerializeField] string[] _preferredRace;
 
     void Awake()
     {
@@ -28,7 +27,6 @@ public class NPCDataManager : MonoBehaviour
     {
         _likeData = Resources.LoadAll<LikeData>("Likes");
         _raceData = Resources.LoadAll<RaceData>("Races");
-        _sexualityData = Resources.LoadAll<SexualityData>("Sexuality");
     }
 
     public LikeData GetLikeData()
