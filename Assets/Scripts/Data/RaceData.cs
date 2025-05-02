@@ -5,14 +5,18 @@ using UnityEngine.UI;
 public class RaceData : ScriptableObject
 {
     public string raceName;
-    public string[] preferredRace;
-    public Image raceImage;
+    
+    public string[] firstName;
+    public string[] lastName;
+
+    public Image raceImageMale;
+    public Image raceImageFemale;
 
     void OnValidate()
     {
         #if UNITY_EDITOR
         raceName = name;
-        UnityEditor.EditorUtility.SetDirty(this);
+        UnityEditor.EditorUtility.SetDirty(this); 
         #endif        
     }
 }
