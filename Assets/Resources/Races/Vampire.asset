@@ -13,8 +13,5 @@ MonoBehaviour:
   m_Name: Vampire
   m_EditorClassIdentifier: 
   raceName: Vampire
-  otherRacePreference:
-  - Cyclops
-  - Kapre
-  - Human
+  preferredRace: []
   raceImage: {fileID: 0}

@@ -13,8 +13,5 @@ MonoBehaviour:
   m_Name: Tiefling
   m_EditorClassIdentifier: 
   raceName: Tiefling
-  otherRacePreference:
-  - Cyclops
-  - Kapre
-  - Human
+  preferredRace: []
   raceImage: {fileID: 0}

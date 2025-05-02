@@ -13,8 +13,5 @@ MonoBehaviour:
   m_Name: Unicorn
   m_EditorClassIdentifier: 
   raceName: Unicorn
-  otherRacePreference:
-  - Cyclops
-  - Kapre
-  - Human
+  preferredRace: []
   raceImage: {fileID: 0}

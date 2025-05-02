@@ -13,8 +13,5 @@ MonoBehaviour:
   m_Name: Elf
   m_EditorClassIdentifier: 
   raceName: Elf
-  otherRacePreference:
-  - Cyclops
-  - Kapre
-  - Human
+  preferredRace: []
   raceImage: {fileID: 0}

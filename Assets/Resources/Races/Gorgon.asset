@@ -13,8 +13,5 @@ MonoBehaviour:
   m_Name: Gorgon
   m_EditorClassIdentifier: 
   raceName: Gorgon
-  otherRacePreference:
-  - Cyclops
-  - Kapre
-  - Human
+  preferredRace: []
   raceImage: {fileID: 0}

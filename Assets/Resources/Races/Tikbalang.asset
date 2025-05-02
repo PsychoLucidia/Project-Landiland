@@ -13,8 +13,5 @@ MonoBehaviour:
   m_Name: Tikbalang
   m_EditorClassIdentifier: 
   raceName: Tikbalang
-  otherRacePreference:
-  - Cyclops
-  - Kapre
-  - Human
+  preferredRace: []
   raceImage: {fileID: 0}

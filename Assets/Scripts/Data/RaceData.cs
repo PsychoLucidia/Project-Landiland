@@ -5,7 +5,7 @@ using UnityEngine.UI;
 public class RaceData : ScriptableObject
 {
     public string raceName;
-    public string[] otherRacePreference;
+    public string[] preferredRace;
     public Image raceImage;
 
     void OnValidate()

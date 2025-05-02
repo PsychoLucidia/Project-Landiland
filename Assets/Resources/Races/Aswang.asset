@@ -13,8 +13,5 @@ MonoBehaviour:
   m_Name: Aswang
   m_EditorClassIdentifier: 
   raceName: Aswang
-  otherRacePreference:
-  - Cyclops
-  - Kapre
-  - Human
+  preferredRace: []
   raceImage: {fileID: 0}

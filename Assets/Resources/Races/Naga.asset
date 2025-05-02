@@ -13,8 +13,5 @@ MonoBehaviour:
   m_Name: Naga
   m_EditorClassIdentifier: 
   raceName: Naga
-  otherRacePreference:
-  - Cyclops
-  - Kapre
-  - Human
+  preferredRace: []
   raceImage: {fileID: 0}

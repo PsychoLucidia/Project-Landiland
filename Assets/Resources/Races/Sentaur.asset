@@ -13,8 +13,5 @@ MonoBehaviour:
   m_Name: Sentaur
   m_EditorClassIdentifier: 
   raceName: Sentaur
-  otherRacePreference:
-  - Cyclops
-  - Kapre
-  - Human
+  preferredRace: []
   raceImage: {fileID: 0}

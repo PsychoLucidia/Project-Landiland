@@ -13,8 +13,5 @@ MonoBehaviour:
   m_Name: Kapre
   m_EditorClassIdentifier: 
   raceName: Kapre
-  otherRacePreference:
-  - Cyclops
-  - Kapre
-  - Human
+  preferredRace: []
   raceImage: {fileID: 0}
