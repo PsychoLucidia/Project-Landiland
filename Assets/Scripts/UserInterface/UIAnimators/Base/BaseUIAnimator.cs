@@ -6,6 +6,8 @@ public abstract class BaseUIAnimator : MonoBehaviour
     [SerializeField] protected RectTransform rectTransform;
     protected Vector3 originalPositionOnAwake;
 
+    
+
     public virtual void Awake()
     {
         rectTransform = GetComponent<RectTransform>();

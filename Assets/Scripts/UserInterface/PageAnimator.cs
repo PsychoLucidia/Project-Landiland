@@ -13,13 +13,13 @@ public class PageAnimator : MonoBehaviour
 
     protected virtual void Awake()
     {
-        _animators = GetAnimators();
         _parentAnimatior = GetComponent<ParentAnimator>();
+        _animators = GetAnimators();
     }
 
     protected virtual void OnEnable()
     {
-        OpenAnimation();
+        
     }
 
     public virtual void OpenAnimation()
@@ -44,6 +44,7 @@ public class PageAnimator : MonoBehaviour
 
     protected IEnumerator OpenAnimationCoroutine()
     {
+        _parentAnimatior.Open();
         foreach (BaseUIAnimator animator in _animators)
         {
             animator.Open();
@@ -55,6 +56,7 @@ public class PageAnimator : MonoBehaviour
 
     protected IEnumerator CloseAnimationCoroutine()
     {
+        _parentAnimatior.Close();
         foreach (BaseUIAnimator animator in _animators)
         {
             animator.Close();
@@ -69,14 +71,14 @@ public class PageAnimator : MonoBehaviour
     {
         List<BaseUIAnimator> animators = new List<BaseUIAnimator>();
         
-        Transform[] transforms = GetComponentsInChildren<Transform>();
-        
-        foreach (Transform transform in transforms)
+        animators.AddRange(GetComponentsInChildren<BaseUIAnimator>(true));
+
+        foreach (BaseUIAnimator animator in animators)
         {
-            BaseUIAnimator animator = transform.GetComponent<BaseUIAnimator>();
-            if (animator != null)
+            if (animator == _parentAnimatior)
             {
-                animators.Add(animator);
+                animators.Remove(animator);
+                break;
             }
         }
 

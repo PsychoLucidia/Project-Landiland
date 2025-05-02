@@ -3,13 +3,15 @@ using UnityEditor.PackageManager;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+
+[DefaultExecutionOrder(-50)]
 public class GameSceneManager : MonoBehaviour
 {
     public static GameSceneManager Instance;
 
     [SerializeField] Scene currentScene;
     [SerializeField] Scene previousScene;
-    [SerializeField] bool _isloading = false;
+    [SerializeField] bool _isLoading = false;
 
     private Coroutine _loadCoroutine;
 
@@ -57,7 +59,8 @@ public class GameSceneManager : MonoBehaviour
     {
         previousScene = currentScene;
         EventsManager.Instance.gameEvents.GameStateChanged(GameState.PreLoading);
-        yield return new WaitUntil(() => _isloading);
+        LoadingScreenInstance.Instance.OpenLoadingScreen();
+        yield return new WaitUntil(() => _isLoading);
 
         AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(pSceneName);
         EventsManager.Instance.gameEvents.GameStateChanged(GameState.Loading);
@@ -71,8 +74,8 @@ public class GameSceneManager : MonoBehaviour
         currentScene = SceneManager.GetSceneByName(pSceneName);
         SceneManager.SetActiveScene(currentScene);
         EventsManager.Instance.gameEvents.GameStateChanged(GameState.PostLoading);
-
-        yield return new WaitUntil(() => !_isloading);
+        LoadingScreenInstance.Instance.CloseLoadingScreen();
+        yield return new WaitUntil(() => !_isLoading);
         EventsManager.Instance.gameEvents.GameStateChanged(GameState.Game);
         asyncLoad.allowSceneActivation = true;
         _loadCoroutine = null;
@@ -82,7 +85,7 @@ public class GameSceneManager : MonoBehaviour
     {
         previousScene = currentScene;
         EventsManager.Instance.gameEvents.GameStateChanged(GameState.PreLoading);
-        yield return new WaitUntil(() => _isloading);
+        yield return new WaitUntil(() => _isLoading);
 
         AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(pSceneName, LoadSceneMode.Additive);
         EventsManager.Instance.gameEvents.GameStateChanged(GameState.Loading);
@@ -103,7 +106,7 @@ public class GameSceneManager : MonoBehaviour
         SceneManager.SetActiveScene(currentScene);
         EventsManager.Instance.gameEvents.GameStateChanged(GameState.PostLoading);
 
-        yield return new WaitUntil(() => !_isloading);
+        yield return new WaitUntil(() => !_isLoading);
         EventsManager.Instance.gameEvents.GameStateChanged(GameState.Game);
         asyncLoad.allowSceneActivation = true;
         _loadCoroutine = null;
@@ -112,7 +115,7 @@ public class GameSceneManager : MonoBehaviour
     #region Event Callbacks
     void OnGameLoading(bool pIsLoading)
     {
-        _isloading = pIsLoading;
+        _isLoading = pIsLoading;
     }
     #endregion
 }

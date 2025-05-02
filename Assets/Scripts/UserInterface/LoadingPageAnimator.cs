@@ -8,7 +8,7 @@ public class LoadingPageAnimator : PageAnimator
 
     protected override void OnEnable()
     {
-        OpenAnimation();
+        
     }
 
     public override void OpenAnimation()
@@ -42,6 +42,7 @@ public class LoadingPageAnimator : PageAnimator
 
     IEnumerator CloseLoadingAnimationCoroutine()
     {
+        closeCoroutine = StartCoroutine(CloseAnimationCoroutine());
         foreach (BaseUIAnimator animator in _animators)
         {
             animator.Close();
