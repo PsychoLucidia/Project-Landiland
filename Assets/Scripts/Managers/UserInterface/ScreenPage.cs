@@ -2,23 +2,24 @@ using UnityEngine;
 
 public class ScreenPage : MonoBehaviour
 {
-    [SerializeField] GameObject _firstSelectedBtn;
-    [SerializeField] GameObject _pageRoot;
+    [SerializeField] protected GameObject _firstSelectedBtn;
+    [SerializeField] protected GameObject pageRoot;
 
     public bool exitOnNewPage = true;
     public bool openFromPreviousPage = true;
 
-    public void OpenPage()
+    public virtual void OpenPage()
     {
-        _pageRoot.SetActive(true);
-        PageAnimator pageAnimator = _pageRoot.GetComponent<PageAnimator>();
+        pageRoot.SetActive(true);
+        PageAnimator pageAnimator = pageRoot.GetComponent<PageAnimator>();
         pageAnimator.OpenAnimation();
         
 
     }
 
-    public void ClosePage()
+    public virtual void ClosePage()
     {
-        
+        PageAnimator pageAnimator = pageRoot.GetComponent<PageAnimator>();
+        pageAnimator.CloseAnimation();   
     }
 }

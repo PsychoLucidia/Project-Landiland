@@ -17,30 +17,85 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
 
-
-    private void Awake()
+    [SerializeField] GameState _currentGameState;
+    public GameState CurrentGameState
     {
-        if (Instance != null) { Destroy(this); return; }
-        Instance = this;
-        DontDestroyOnLoad(this);
+        get => _currentGameState;
+        private set {}
+    }
+
+    void Awake()
+    {
+        SingletonInit();
     }
 
     void OnEnable()
     {
-        EventsManager.Instance.gameEvents.OnGamePause += OnGamePause;
+        var EM = EventsManager.Instance;
+
+        EM.gameEvents.OnGamePause += OnGamePause;
+        EM.gameEvents.OnGameStateChanged += OnGameStateChanged;
     }
 
-    void OnGamePause()
+    void OnDisable()
     {
+        var EM = EventsManager.Instance;
+        
+        EM.gameEvents.OnGamePause -= OnGamePause;
+        EM.gameEvents.OnGameStateChanged -= OnGameStateChanged;
+    }
 
+    void OnDestroy()
+    {
+        var EM = EventsManager.Instance;
+        
+        EM.gameEvents.OnGamePause -= OnGamePause;
+        EM.gameEvents.OnGameStateChanged -= OnGameStateChanged;
+    }
+
+    void OnGamePause(PauseState pauseState)
+    {
+        if (pauseState == PauseState.Paused)
+        {
+            Time.timeScale = 0f;
+        }
+        else if (pauseState == PauseState.Unpaused)
+        {
+            Time.timeScale = 1f;
+        }
+    }
+
+    void OnGameStateChanged(GameState gameState)
+    {
+        switch (gameState)
+        {
+            case GameState.Menu:
+                // Handle menu state
+                break;
+            case GameState.Game:
+                // Handle game state
+                break;
+            case GameState.GameOver:
+                // Handle game over state
+                break;
+        }
+    }
+
+    void SingletonInit()
+    {
+        if (Instance != null) { Destroy(this); return; }
+        Instance = this;
+        DontDestroyOnLoad(this);
     }
 }
 
 public enum GameState
 {
     Menu,
+    PreLoading,
+    Loading,
+    PostLoading,
     Game,
-    Pause,
     GameOver
 }
 

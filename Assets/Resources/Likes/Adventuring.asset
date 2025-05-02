@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f71e1b3e43a64342a1e2e6ca95be9e2, type: 3}
   m_Name: Adventuring
   m_EditorClassIdentifier: 
-  like: Farming
+  like: Adventuring
   otherLikes:
   - Eating
   - Cooking

@@ -5,32 +5,64 @@ using UnityEngine;
 
 public class PageAnimator : MonoBehaviour
 {
-    [SerializeField] BaseUIAnimator[] _animators;
-    [SerializeField] ParentAnimator _parentAnimatior;
+    [SerializeField] protected BaseUIAnimator[] _animators;
+    [SerializeField] protected ParentAnimator _parentAnimatior;
 
-    void Awake()
+    protected Coroutine openCoroutine;
+    protected Coroutine closeCoroutine;
+
+    protected virtual void Awake()
     {
         _animators = GetAnimators();
         _parentAnimatior = GetComponent<ParentAnimator>();
-        
     }
 
-    void OnEnable()
+    protected virtual void OnEnable()
     {
         OpenAnimation();
     }
 
-    public void OpenAnimation()
+    public virtual void OpenAnimation()
+    {
+        if (openCoroutine != null)
+        {
+            StopCoroutine(openCoroutine);
+        }
+        
+        openCoroutine = StartCoroutine(OpenAnimationCoroutine());
+    }
+
+    public virtual void CloseAnimation()
+    {
+        if (closeCoroutine != null)
+        {
+            StopCoroutine(closeCoroutine);
+        }
+
+        closeCoroutine = StartCoroutine(CloseAnimationCoroutine());
+    }
+
+    protected IEnumerator OpenAnimationCoroutine()
     {
         foreach (BaseUIAnimator animator in _animators)
         {
             animator.Open();
         }
+
+        yield return new WaitForSecondsRealtime(_parentAnimatior.OpenAnimationDuration);
+        openCoroutine = null;    
     }
 
-    public void CloseAnimation()
+    protected IEnumerator CloseAnimationCoroutine()
     {
+        foreach (BaseUIAnimator animator in _animators)
+        {
+            animator.Close();
+        }
 
+        yield return new WaitForSecondsRealtime(_parentAnimatior.CloseAnimationDuration);
+        closeCoroutine = null;    
+        gameObject.SetActive(false);
     }
 
     BaseUIAnimator[] GetAnimators()
@@ -49,14 +81,5 @@ public class PageAnimator : MonoBehaviour
         }
 
         return animators.ToArray();
-    }
-
-    IEnumerator CloseAnimationCoroutine()
-    {
-        foreach (BaseUIAnimator animator in _animators)
-        {
-            animator.Close();
-        }
-        yield return new WaitForSecondsRealtime(_parentAnimatior.CloseAnimationDuration);
     }
 }
