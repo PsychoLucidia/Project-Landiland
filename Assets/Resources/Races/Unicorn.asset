@@ -13,8 +13,18 @@ MonoBehaviour:
   m_Name: Unicorn
   m_EditorClassIdentifier: 
   raceName: Unicorn
-  firstName: []
-  lastName: []
+  firstName:
+  - Justeighn
+  - Larucas
+  - Dier
+  - Sekais
+  - Kiyanor
+  lastName:
+  - Oughtotin
+  - Furyhorn
+  - Baldouzia
+  - Otto
+  - Dillano
   bodyType: []
   raceImageMale: {fileID: 0}
   raceImageFemale: {fileID: 0}

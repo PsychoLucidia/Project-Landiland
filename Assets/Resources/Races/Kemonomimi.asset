@@ -13,8 +13,24 @@ MonoBehaviour:
   m_Name: Kemonomimi
   m_EditorClassIdentifier: 
   raceName: Kemonomimi
-  firstName: []
-  lastName: []
+  firstName:
+  - Nemosyne
+  - Konichi
+  - Lycon
+  - Finn
+  - Emil
+  - Ohaio
+  - Nino
+  - Mika
+  lastName:
+  - Ilyana
+  - Yawa
+  - Ironclaw
+  - Ruffael
+  - Dustwing
+  - Gozaymas
+  - Kuni
+  - Ranay
   bodyType: []
   raceImageMale: {fileID: 0}
   raceImageFemale: {fileID: 0}

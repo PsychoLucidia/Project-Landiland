@@ -13,8 +13,20 @@ MonoBehaviour:
   m_Name: Naga
   m_EditorClassIdentifier: 
   raceName: Naga
-  firstName: []
-  lastName: []
+  firstName:
+  - Til
+  - Bun'o
+  - Dae'Ing
+  - Kakilse
+  - Adarsu
+  - Trallalel
+  lastName:
+  - Lapia
+  - T'Page
+  - Nabangus
+  - Prarnamva
+  - Hriloweras
+  - Lotrallala
   bodyType: []
   raceImageMale: {fileID: 0}
   raceImageFemale: {fileID: 0}

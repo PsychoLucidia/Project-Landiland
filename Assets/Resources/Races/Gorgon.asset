@@ -13,8 +13,17 @@ MonoBehaviour:
   m_Name: Gorgon
   m_EditorClassIdentifier: 
   raceName: Gorgon
-  firstName: []
-  lastName: []
-  bodyType: []
+  firstName:
+  - Valentina
+  - Helia
+  - Trelisisvius
+  - Serpys
+  lastName:
+  - Slitherin
+  - Slenderscale
+  - Sna'ek
+  - Petris
+  bodyType:
+  - Feminine
   raceImageMale: {fileID: 0}
   raceImageFemale: {fileID: 0}

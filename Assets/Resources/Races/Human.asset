@@ -13,8 +13,24 @@ MonoBehaviour:
   m_Name: Human
   m_EditorClassIdentifier: 
   raceName: Human
-  firstName: []
-  lastName: []
-  bodyType: []
+  firstName:
+  - John
+  - Reginald
+  - Elijah
+  - Kim
+  - Juan
+  - Migerino
+  - Edguard
+  lastName:
+  - Lester
+  - Simoleon III
+  - Throatgoat
+  - Chiue
+  - Sinopalag
+  - Palagino
+  - Merelouz
+  bodyType:
+  - Masculine
+  - Feminine
   raceImageMale: {fileID: 0}
   raceImageFemale: {fileID: 0}

@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   like: Hunting
   otherLikes:
-  - Eating
-  - Cooking
-  - Foraging
+  - Archery
+  - Fishing
+  - Adventuring

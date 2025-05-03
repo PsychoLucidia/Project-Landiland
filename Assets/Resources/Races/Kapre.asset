@@ -13,8 +13,22 @@ MonoBehaviour:
   m_Name: Kapre
   m_EditorClassIdentifier: 
   raceName: Kapre
-  firstName: []
-  lastName: []
+  firstName:
+  - Marl
+  - Wings
+  - Cam
+  - For
+  - Es'
+  - Philipi
+  - Rafael
+  lastName:
+  - Boro
+  - Ton
+  - El
+  - Tun'e
+  - Serpiko
+  - Philips
+  - Salazar
   bodyType: []
   raceImageMale: {fileID: 0}
   raceImageFemale: {fileID: 0}

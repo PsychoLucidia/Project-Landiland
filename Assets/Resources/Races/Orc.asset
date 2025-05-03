@@ -13,8 +13,22 @@ MonoBehaviour:
   m_Name: Orc
   m_EditorClassIdentifier: 
   raceName: Orc
-  firstName: []
-  lastName: []
+  firstName:
+  - Thrumgak
+  - Ghorvak
+  - Zugbu
+  - Aederak
+  - Xilgag
+  - Gul
+  - Junirei
+  lastName:
+  - Targhed
+  - Bumhog
+  - Mudfoot
+  - Galeater
+  - Bog
+  - Madheart
+  - Digamo
   bodyType: []
   raceImageMale: {fileID: 0}
   raceImageFemale: {fileID: 0}

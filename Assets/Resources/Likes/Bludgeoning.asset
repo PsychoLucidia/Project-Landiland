@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   like: Bludgeoning
   otherLikes:
-  - Eating
-  - Cooking
-  - Foraging
+  - Duel
+  - Archery
+  - Hunting

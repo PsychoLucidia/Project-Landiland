@@ -13,8 +13,23 @@ MonoBehaviour:
   m_Name: Elf
   m_EditorClassIdentifier: 
   raceName: Elf
-  firstName: []
-  lastName: []
-  bodyType: []
+  firstName:
+  - Aervynal
+  - Lysiriel
+  - Jardiel
+  - Wistari
+  - Liera
+  - Amyang
+  - Flor
+  lastName:
+  - Springtail
+  - Rosalor
+  - Valetucay
+  - Manacove
+  - Narcistia
+  - Garang
+  - Demayo
+  bodyType:
+  - Androgynous
   raceImageMale: {fileID: 0}
   raceImageFemale: {fileID: 0}
