@@ -38,14 +38,14 @@ public class NPCViewer : MonoBehaviour
             if (pNPCData.gotLike3) like3 = pNPCData.like3;
         }
 
-        _nameText.text = pNPCData.firstName + " " + pNPCData.lastName;
-        _raceText.text = pNPCData.race;
+        _nameText.text = "Name: " + pNPCData.firstName + " " + pNPCData.lastName;
+        _raceText.text = "Race: " + pNPCData.race;
         
-        if (pNPCData.gotPreferredRace) _preferredRaceText.text = pNPCData.preferredRace;
-        else _preferredRaceText.text = "???";
+        if (pNPCData.gotPreferredRace) _preferredRaceText.text = "Preferred Race: " + pNPCData.preferredRace;
+        else _preferredRaceText.text = "Preferred Race: ???";
         
-        if (pNPCData.gotPreferredBodyType) _preferredBodyTypeText.text = pNPCData.preferredBodyType;
-        else _preferredBodyTypeText.text = "???";
+        if (pNPCData.gotPreferredBodyType) _preferredBodyTypeText.text = "Preferred Body Type: " + pNPCData.preferredBodyType;
+        else _preferredBodyTypeText.text = "Preferred Body Type: ???";
         
         _likesText.text = $"Likes:\n{like1}\n{like2}\n{like3}";
     }

@@ -29,6 +29,8 @@ public class PageAnimator : MonoBehaviour
             StopCoroutine(openCoroutine);
         }
         
+        Debug.LogWarning("PageAnimator (" + gameObject.name + "): Open Animation");
+
         openCoroutine = StartCoroutine(OpenAnimationCoroutine());
     }
 
@@ -38,6 +40,8 @@ public class PageAnimator : MonoBehaviour
         {
             StopCoroutine(closeCoroutine);
         }
+
+        Debug.LogWarning("PageAnimator (" + gameObject.name + "): Open Animation");
 
         closeCoroutine = StartCoroutine(CloseAnimationCoroutine());
     }

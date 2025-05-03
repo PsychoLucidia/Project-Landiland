@@ -12,6 +12,8 @@ public class TextHandler : MonoBehaviour
     public TextMeshProUGUI textMeshPro;
     public NPCData data;
 
+    public void SetFallSpeed(float fallSpeed) => _fallSpeed = fallSpeed;
+
     void Awake()
     {
         rectTransform = GetComponent<RectTransform>();
@@ -51,7 +53,7 @@ public class TextHandler : MonoBehaviour
     {
         string thisWord = TextToMatch;
 
-        if (thisWord.Substring(0, text.Length) != text || text.Length > thisWord.Length)
+        if (text.Length > thisWord.Length || thisWord.Substring(0, text.Length) != text)
         {
             textMeshPro.text = thisWord; // Reset to original text if not matching
             return;
@@ -66,6 +68,7 @@ public class TextHandler : MonoBehaviour
         {
             // Trigger the event for word completion
             EventsManager.Instance.gameEvents.WordCompleted(thisWord);
+            EventsManager.Instance.systemEvents.SetRemoveInputFieldText();
             Destroy(gameObject); // Destroy the GameObject after word completion
         }
     }

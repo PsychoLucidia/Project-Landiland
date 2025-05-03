@@ -46,3 +46,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _raceData: []
   _likeData: []
+  _preferredRace: []
+  _preferredBodyType:
+  - Masculine
+  - Feminine

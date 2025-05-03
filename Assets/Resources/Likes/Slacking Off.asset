@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4f71e1b3e43a64342a1e2e6ca95be9e2, type: 3}
-  m_Name: SlackingOff
+  m_Name: Slacking Off
   m_EditorClassIdentifier: 
-  like: SlackingOff
+  like: Slacking Off
   otherLikes:
   - Sleeping
   - Fishing

@@ -68,16 +68,16 @@ public class GameSceneManager : MonoBehaviour
         {
             yield return null;
         }
-
         asyncLoad.allowSceneActivation = false;
+
 
         currentScene = SceneManager.GetSceneByName(pSceneName);
         SceneManager.SetActiveScene(currentScene);
         EventsManager.Instance.gameEvents.GameStateChanged(GameState.PostLoading);
         LoadingScreenInstance.Instance.CloseLoadingScreen();
         yield return new WaitUntil(() => !_isLoading);
-        EventsManager.Instance.gameEvents.GameStateChanged(GameState.Game);
         asyncLoad.allowSceneActivation = true;
+        EventsManager.Instance.gameEvents.GameStateChanged(GameState.Game);
         _loadCoroutine = null;
     }
 

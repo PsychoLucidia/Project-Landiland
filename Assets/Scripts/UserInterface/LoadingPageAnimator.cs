@@ -42,14 +42,14 @@ public class LoadingPageAnimator : PageAnimator
 
     IEnumerator CloseLoadingAnimationCoroutine()
     {
-        closeCoroutine = StartCoroutine(CloseAnimationCoroutine());
+        EventsManager.Instance.systemEvents.SetIsGameLoading(false);
+        _parentAnimatior.Close();
         foreach (BaseUIAnimator animator in _animators)
         {
             animator.Close();
         }
         
         yield return new WaitForSecondsRealtime(_parentAnimatior.CloseAnimationDuration);
-        EventsManager.Instance.systemEvents.SetIsGameLoading(false);
         _closeLoadingCoroutine = null;
         closeCoroutine = null;
         gameObject.SetActive(false);

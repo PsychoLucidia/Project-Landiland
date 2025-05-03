@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 [DefaultExecutionOrder(-100)]
@@ -28,6 +29,13 @@ public class NPCDataManager : MonoBehaviour
     {
         _likeData = Resources.LoadAll<LikeData>("Likes");
         _raceData = Resources.LoadAll<RaceData>("Races");
+
+        List<string> raceTypes = new List<string>();
+        foreach (var bodyType in _raceData)
+        {
+            raceTypes.Add(bodyType.raceName);
+        }
+        _preferredRace = raceTypes.ToArray();
     }
 
     public LikeData GetLikeData()

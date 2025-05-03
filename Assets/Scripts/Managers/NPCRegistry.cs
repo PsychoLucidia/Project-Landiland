@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+[DefaultExecutionOrder(-50)]
 public class NPCRegistry : MonoBehaviour
 {
     public static NPCRegistry Instance { get; private set; }
@@ -20,6 +21,8 @@ public class NPCRegistry : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
+    public int NPCQueueCount { get { return _npcQueue.Count; } }
+
     public void AddToQueue(NPCData npcData)
     {
         _npcQueue.Enqueue(npcData);
@@ -27,6 +30,7 @@ public class NPCRegistry : MonoBehaviour
 
     public void AddToQueueCompleted(NPCData npcData)
     {
+        Debug.Log("Adding to completed queue");
         _npcQueueCompleted.Enqueue(npcData);
     }
 
@@ -36,7 +40,7 @@ public class NPCRegistry : MonoBehaviour
         {
             return _npcQueue.Dequeue();
         }
-        
+
         return null;
     }
 }

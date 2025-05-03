@@ -11,6 +11,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Typing.unity
     guid: d0e8b9f93da98d2449e0afeaba57713d
+  - enabled: 1
+    path: Assets/Scenes/Match.unity
+    guid: 38c225518b010d9418bbb4af97871f8d
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

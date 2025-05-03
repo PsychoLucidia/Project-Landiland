@@ -1,11 +1,13 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class TypingManager : MonoBehaviour
 {
-    private NPCData _data;
+    [SerializeField] NPCData _currentNPCData;
 
-    [SerializeField] List<NPCData> _npcDatas = new List<NPCData>();
+    [SerializeField] int _numberOfWords;
+    [SerializeField] int _completedWords;
 
     [SerializeField] InterviewParts _interviewPart = InterviewParts.None;
 
@@ -43,9 +45,19 @@ public class TypingManager : MonoBehaviour
         var DM = NPCDataManager.Instance;
 
         RaceData raceData = DM.GetRaceData();
-        LikeData likeData1 = DM.GetLikeData();
-        LikeData likeData2 = DM.GetLikeData();
-        LikeData likeData3 = DM.GetLikeData();
+        LikeData[] likes = new LikeData[3];
+        List<LikeData> selectedLikes = new List<LikeData>();
+
+        for (int i = 0; i < 3; i++)
+        {
+            do
+            {
+                likes[i] = DM.GetLikeData();
+            }
+            while (selectedLikes.Contains(likes[i]));
+
+            selectedLikes.Add(likes[i]);
+        }
 
         NPCData npcData = new NPCData
         (
@@ -54,12 +66,12 @@ public class TypingManager : MonoBehaviour
             raceData.raceName,
             DM.GetPreferredRace(),
             DM.GetpreferredBodyType(),
-            likeData1.like,
-            likeData2.like,
-            likeData3.like,
-            likeData1.otherLikes,
-            likeData2.otherLikes,
-            likeData3.otherLikes
+            likes[0].like,
+            likes[1].like,
+            likes[2].like,
+            likes[0].otherLikes,
+            likes[1].otherLikes,
+            likes[2].otherLikes
         );
 
         return npcData;
@@ -67,26 +79,32 @@ public class TypingManager : MonoBehaviour
 
     void OnWordCompleted(string word)
     {
-        if (_data != null)
+        if (_currentNPCData != null)
         {
-            if (_data.preferredRace.Equals(word)) _data.gotPreferredRace = true;
-            else if (_data.preferredBodyType.Equals(word)) _data.gotPreferredBodyType = true;
-            else if (_data.like1.Equals(word)) _data.gotLike1 = true;
-            else if (_data.like2.Equals(word)) _data.gotLike2 = true;
-            else if (_data.like3.Equals(word)) _data.gotLike3 = true;
+            if (_currentNPCData.preferredRace.Equals(word)) _currentNPCData.gotPreferredRace = true;
+            else if (_currentNPCData.preferredBodyType.Equals(word)) _currentNPCData.gotPreferredBodyType = true;
+            else if (_currentNPCData.like1.Equals(word)) _currentNPCData.gotLike1 = true;
+            else if (_currentNPCData.like2.Equals(word)) _currentNPCData.gotLike2 = true;
+            else if (_currentNPCData.like3.Equals(word)) _currentNPCData.gotLike3 = true;
         }
+
+        _completedWords++;
+        EventsManager.Instance.gameEvents.UpdateNPCData(_currentNPCData);
     }
 
     void OnWordMissed(string word)
     {
-        if (_data != null)
+        if (_currentNPCData != null)
         {
-            if (_data.preferredRace.Equals(word)) _data.gotPreferredRace = false;
-            else if (_data.preferredBodyType.Equals(word)) _data.gotPreferredBodyType = false;
-            else if (_data.like1.Equals(word)) _data.gotLike1 = false;
-            else if (_data.like2.Equals(word)) _data.gotLike2 = false;
-            else if (_data.like3.Equals(word)) _data.gotLike3 = false;
+            if (_currentNPCData.preferredRace.Equals(word)) _currentNPCData.gotPreferredRace = false;
+            else if (_currentNPCData.preferredBodyType.Equals(word)) _currentNPCData.gotPreferredBodyType = false;
+            else if (_currentNPCData.like1.Equals(word)) _currentNPCData.gotLike1 = false;
+            else if (_currentNPCData.like2.Equals(word)) _currentNPCData.gotLike2 = false;
+            else if (_currentNPCData.like3.Equals(word)) _currentNPCData.gotLike3 = false;
         }
+
+        _completedWords++;
+        EventsManager.Instance.gameEvents.UpdateNPCData(_currentNPCData);
     }
 
     void OnInterviewStateChanged(InterviewParts state)
@@ -99,15 +117,143 @@ public class TypingManager : MonoBehaviour
                 EPrepareState();
                 break;
             case InterviewParts.Start:
+                EStartState();
+                break;
+            case InterviewParts.Preferences:
+                EPreferencesState();
+                break;
+            case InterviewParts.Likes:
+                ELikesState();
+                break;
+            case InterviewParts.End:
+                EEndState();
                 break;
         }
     }
 
     void EPrepareState()
     {
+        StartCoroutine(PrepareCor());
+    }
+
+    IEnumerator PrepareCor()
+    {
+        _completedWords = 0;
+        _numberOfWords = 0;
+
         for (int i = 0; i < GameManager.Instance.numberOfNPCs; i++)
         {
-            _npcDatas.Add(GenerateNPCData());
+            NPCData npcData = GenerateNPCData();
+            NPCRegistry.Instance.AddToQueue(npcData);
         }
+
+        yield return new WaitForSeconds(2f);
+        EventsManager.Instance.gameEvents.UpdateInterviewPart(InterviewParts.Start);
+    }
+
+    void EStartState()
+    {
+        StartCoroutine(StartCor());
+    }
+
+    IEnumerator StartCor()
+    {
+        _currentNPCData = NPCRegistry.Instance.RemoveFromQueue();
+
+        EventsManager.Instance.gameEvents.UpdateNPCData(_currentNPCData);
+
+        yield return new WaitForSeconds(0.5f);
+        EventsManager.Instance.gameEvents.UpdateInterviewPart(InterviewParts.Preferences);
+    }
+
+    void EPreferencesState()
+    {
+        StartCoroutine(PreferencesCor());
+    }
+
+    IEnumerator PreferencesCor()
+    {
+        _numberOfWords += 2;
+        for (int i = 0; i < 2; i++)
+        {
+            float randomTime = Random.Range(1.5f, 3f);
+
+            switch (i)
+            {
+                case 0:
+                    WordSpawner.Instance.SpawnWord(_currentNPCData.preferredRace, _currentNPCData); break;
+                case 1:
+                    WordSpawner.Instance.SpawnWord(_currentNPCData.preferredBodyType, _currentNPCData); break;
+            }
+
+            yield return new WaitForSeconds(randomTime);
+        }
+
+        while (_completedWords < _numberOfWords)
+        {
+            yield return null;
+        }
+
+        EventsManager.Instance.gameEvents.UpdateInterviewPart(InterviewParts.Likes);
+    }
+
+    void ELikesState()
+    {
+        StartCoroutine(LikesCor());
+    }
+
+    IEnumerator LikesCor()
+    {
+        _numberOfWords += 3;
+        for (int i = 0; i < 3; i++)
+        {
+            float randomTime = Random.Range(1.5f, 3f);
+            
+            switch (i)
+            {
+                case 0:
+                    WordSpawner.Instance.SpawnWord(_currentNPCData.like1, _currentNPCData); break;
+                case 1:
+                    WordSpawner.Instance.SpawnWord(_currentNPCData.like2, _currentNPCData); break;
+                case 2:
+                    WordSpawner.Instance.SpawnWord(_currentNPCData.like3, _currentNPCData); break;
+            }
+
+            yield return new WaitForSeconds(randomTime);
+        }
+
+        while (_completedWords < _numberOfWords)
+        {
+            yield return null;
+        }
+
+        EventsManager.Instance.gameEvents.UpdateInterviewPart(InterviewParts.End);
+    }
+
+    void EEndState()
+    {
+        StartCoroutine(EndCor());
+    }
+
+    IEnumerator EndCor()
+    {
+        NPCRegistry.Instance.AddToQueueCompleted(_currentNPCData);
+        _currentNPCData = null;
+        yield return new WaitForSeconds(0.5f);
+        
+        if (NPCRegistry.Instance.NPCQueueCount > 0)
+        {
+            EventsManager.Instance.gameEvents.UpdateInterviewPart(InterviewParts.Start);
+        }
+        else
+        {
+            StartCoroutine(PrepareForNextScene());
+        }
+    }
+
+    IEnumerator PrepareForNextScene()
+    {
+        yield return new WaitForSeconds(0.5f);
+        GameSceneManager.Instance.LoadSceneAsync("Match");
     }
 }
