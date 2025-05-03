@@ -18,3 +18,12 @@ public enum MatchmakingParts
     Select,
     End
 }
+
+public enum SimulationParts
+{
+    None,
+    Prepare,
+    Start,
+    Compare,
+    End
+}

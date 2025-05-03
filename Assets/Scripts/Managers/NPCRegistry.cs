@@ -24,6 +24,7 @@ public class NPCRegistry : MonoBehaviour
 
     public int NPCQueueCount { get { return _npcQueue.Count; } }
     public int NPCQueueCompletedCount { get { return _npcQueueCompleted.Count; } }
+    public int NPCMatchesCount { get { return _npcMatches.Count; } }
 
     public void AddToQueue(NPCData npcData)
     {
@@ -41,6 +42,16 @@ public class NPCRegistry : MonoBehaviour
         _npcMatches.Enqueue(npcMatchHolder);
         Debug.Log("NPCRegistry(" + gameObject.name + "): Adding to matches queue. Count: " + _npcMatches.Count);
         Debug.Log("NPCRegistry(" + gameObject.name + "): Name 1: " + npcMatchHolder.data1.firstName + " Name 2: " + npcMatchHolder.data2.firstName);
+    }
+
+    public NPCMatchHolder RemoveFromMatches()
+    {
+        if (_npcMatches.Count > 0)
+        {
+            return _npcMatches.Dequeue();
+        }
+
+        return null;
     }
 
     public NPCData RemoveFromQueue()
