@@ -209,7 +209,11 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      TimeAndPhaseIndicator_0: -4054606712038326513
+      TimeAndPhaseIndicator_1: 4390491462838204891
+      TimeAndPhaseIndicator_2: 3636271009663725980
+      TimeAndPhaseIndicator_3: 3647115208674041101
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
