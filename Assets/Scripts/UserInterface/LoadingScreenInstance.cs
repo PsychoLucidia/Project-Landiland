@@ -4,13 +4,13 @@ public class LoadingScreenInstance : MonoBehaviour
 {
     public static LoadingScreenInstance Instance { get; private set; }
 
-    [SerializeField] ScreenPage _screenPage;
+    [SerializeField] CanvasScreenPage _screenPage;
 
     void Awake()
     {
         SingletonInit();
 
-        _screenPage = GetComponentInChildren<ScreenPage>();
+        _screenPage = GetComponentInChildren<CanvasScreenPage>();
     }
 
     void SingletonInit()

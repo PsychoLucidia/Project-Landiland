@@ -9,3 +9,11 @@ public enum InterviewParts
     Likes,
     End,
 }
+
+public enum MatchmakingParts
+{
+    None,
+    Prepare,
+    Select,
+    End
+}

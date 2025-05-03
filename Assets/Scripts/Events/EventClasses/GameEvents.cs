@@ -19,4 +19,10 @@ public class GameEvents
     public void UpdateNPCData(NPCData npcData) => OnUpdateNPCData?.Invoke(npcData);
     public event Action<InterviewParts> OnUpdateInterviewPart;
     public void UpdateInterviewPart(InterviewParts part) => OnUpdateInterviewPart?.Invoke(part);
+    public event Action<MatchmakingParts> OnUpdateMatchmakingPart;
+    public void UpdateMatchmakingPart(MatchmakingParts part) => OnUpdateMatchmakingPart?.Invoke(part);
+
+    // Matchmaking Game Events
+    public event Action<bool> OnButtonToggle;
+    public void ButtonToggle(bool toggle) => OnButtonToggle?.Invoke(toggle);
 }

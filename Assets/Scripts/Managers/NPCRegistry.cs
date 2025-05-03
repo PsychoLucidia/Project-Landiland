@@ -6,8 +6,9 @@ public class NPCRegistry : MonoBehaviour
 {
     public static NPCRegistry Instance { get; private set; }
 
-    [SerializeField] Queue<NPCData> _npcQueue = new Queue<NPCData>();
-    [SerializeField] Queue<NPCData> _npcQueueCompleted = new Queue<NPCData>();
+    private Queue<NPCData> _npcQueue = new Queue<NPCData>();
+    private Queue<NPCData> _npcQueueCompleted = new Queue<NPCData>();
+    private Queue<NPCMatchHolder> _npcMatches = new Queue<NPCMatchHolder>();
 
     void Awake()
     {
@@ -22,6 +23,7 @@ public class NPCRegistry : MonoBehaviour
     }
 
     public int NPCQueueCount { get { return _npcQueue.Count; } }
+    public int NPCQueueCompletedCount { get { return _npcQueueCompleted.Count; } }
 
     public void AddToQueue(NPCData npcData)
     {
@@ -34,11 +36,27 @@ public class NPCRegistry : MonoBehaviour
         Debug.Log("NPCRegistry(" + gameObject.name + "): Adding to completed queue. Count: " + _npcQueueCompleted.Count);
     }
 
+    public void AddToMatches(NPCMatchHolder npcMatchHolder)
+    {
+        _npcMatches.Enqueue(npcMatchHolder);
+        Debug.Log("NPCRegistry(" + gameObject.name + "): Adding to matches queue. Count: " + _npcMatches.Count);
+    }
+
     public NPCData RemoveFromQueue()
     {
         if (_npcQueue.Count > 0)
         {
             return _npcQueue.Dequeue();
+        }
+
+        return null;
+    }
+
+    public NPCData RemoveFromQueueCompleted()
+    {
+        if (_npcQueueCompleted.Count > 0)
+        {
+            return _npcQueueCompleted.Dequeue();
         }
 
         return null;
