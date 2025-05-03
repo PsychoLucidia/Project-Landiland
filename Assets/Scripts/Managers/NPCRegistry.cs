@@ -18,4 +18,9 @@ public class NPCRegistry : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
     }
+
+    public void AddToQueue(NPCData npcData)
+    {
+        _npcQueue.Enqueue(npcData);
+    }
 }

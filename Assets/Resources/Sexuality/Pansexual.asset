@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdf9f178364bab7439d8225d2374482e, type: 3}
   m_Name: Pansexual
   m_EditorClassIdentifier: 
-  sexualityName: Bisexual
+  sexualityName: Pansexual
   preferredSexuality:
   - Female
   - Male

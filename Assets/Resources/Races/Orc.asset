@@ -13,5 +13,8 @@ MonoBehaviour:
   m_Name: Orc
   m_EditorClassIdentifier: 
   raceName: Orc
-  preferredRace: []
-  raceImage: {fileID: 0}
+  firstName: []
+  lastName: []
+  bodyType: []
+  raceImageMale: {fileID: 0}
+  raceImageFemale: {fileID: 0}

@@ -13,5 +13,8 @@ MonoBehaviour:
   m_Name: Aswang
   m_EditorClassIdentifier: 
   raceName: Aswang
-  preferredRace: []
-  raceImage: {fileID: 0}
+  firstName: []
+  lastName: []
+  bodyType: []
+  raceImageMale: {fileID: 0}
+  raceImageFemale: {fileID: 0}

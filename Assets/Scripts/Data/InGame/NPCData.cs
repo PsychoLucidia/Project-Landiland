@@ -7,7 +7,7 @@ public class NPCData
     public string lastName;
     public string race;
 
-    public string preference;
+    public string preferredRace;
     public bool gotReference = false;
 
     public string preferredBodyType;
@@ -26,7 +26,8 @@ public class NPCData
     public NPCData(string pFirstName,
                    string pLastName,
                    string pRace,
-                   string pPreference,
+                   string pPreferredRace,
+                   string pPreferredBodyType,
                    string pLike1,
                    string pLike2,
                    string pLike3,
@@ -37,7 +38,8 @@ public class NPCData
         firstName = pFirstName;
         lastName = pLastName;
         race = pRace;
-        preference = pPreference;
+        preferredRace = pPreferredRace;
+        preferredBodyType = pPreferredBodyType;
         like1 = pLike1;
         like2 = pLike2;
         like3 = pLike3;

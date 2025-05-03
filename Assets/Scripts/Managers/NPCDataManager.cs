@@ -8,6 +8,7 @@ public class NPCDataManager : MonoBehaviour
     [SerializeField] RaceData[] _raceData;
     [SerializeField] LikeData[] _likeData;
     [SerializeField] string[] _preferredRace;
+    [SerializeField] string[] _preferredBodyType;
 
     void Awake()
     {
@@ -37,5 +38,15 @@ public class NPCDataManager : MonoBehaviour
     public RaceData GetRaceData()
     {
         return _raceData[Random.Range(0, _raceData.Length)];
+    }
+
+    public string GetpreferredBodyType()
+    {
+        return _preferredBodyType[Random.Range(0, _preferredBodyType.Length)];
+    }
+
+    public string GetPreferredRace()
+    {
+        return _preferredRace[Random.Range(0, _preferredRace.Length)];
     }
 }

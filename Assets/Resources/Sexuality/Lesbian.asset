@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdf9f178364bab7439d8225d2374482e, type: 3}
   m_Name: Lesbian
   m_EditorClassIdentifier: 
-  sexualityName: Gay
+  sexualityName: Lesbian
   preferredSexuality:
-  - Male
+  - Female

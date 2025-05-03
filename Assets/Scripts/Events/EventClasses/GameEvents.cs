@@ -5,7 +5,14 @@ public class GameEvents
 {
     public event Action<PauseState> OnGamePause;
     public void GamePause(PauseState pauseState) => OnGamePause?.Invoke(pauseState);
-
     public event Action<GameState> OnGameStateChanged;
     public void GameStateChanged(GameState gameState) => OnGameStateChanged?.Invoke(gameState);
+
+    // Typing Game Events
+    public event Action<string> OnInputfieldTextChanged;
+    public void InputfieldTextChanged(string text) => OnInputfieldTextChanged?.Invoke(text);
+    public event Action<string> OnWordCompleted;
+    public void WordCompleted(string word) => OnWordCompleted?.Invoke(word);
+    public event Action<string> OnWordMissed;
+    public void WordMissed(string word) => OnWordMissed?.Invoke(word);
 }
