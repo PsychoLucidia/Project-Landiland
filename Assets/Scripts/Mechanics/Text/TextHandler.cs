@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 
@@ -12,6 +13,8 @@ public class TextHandler : MonoBehaviour
     public TextMeshProUGUI textMeshPro;
     public NPCData data;
 
+    private bool _isAnimating = false; // To prevent updates during animation
+
     public void SetFallSpeed(float fallSpeed) => _fallSpeed = fallSpeed;
 
     void Awake()
@@ -22,30 +25,29 @@ public class TextHandler : MonoBehaviour
 
     void Start()
     {
-        // Set the initial text to match
         textMeshPro.text = TextToMatch;
     }
 
     void Update()
     {
-        FallHandler();
+        if (!_isAnimating)
+        {
+            FallHandler();
+        }
     }
 
     void OnEnable()
     {
-        // Subscribe to the event
         EventsManager.Instance.gameEvents.OnInputfieldTextChanged += UpdateTextColor;
     }
 
     void OnDisable()
     {
-        // Unsubscribe from the event to avoid memory leaks
         EventsManager.Instance.gameEvents.OnInputfieldTextChanged -= UpdateTextColor;
     }
 
     void OnDestroy()
     {
-        // Unsubscribe from the event to avoid memory leaks
         EventsManager.Instance.gameEvents.OnInputfieldTextChanged -= UpdateTextColor;
     }
 
@@ -66,13 +68,13 @@ public class TextHandler : MonoBehaviour
 
         if (text.Equals(thisWord))
         {
-            // Trigger the event for word completion
             EventsManager.Instance.gameEvents.WordCompleted(thisWord);
             EventsManager.Instance.systemEvents.SetRemoveInputFieldText();
-            Destroy(gameObject); // Destroy the GameObject after word completion
+
+            // Start the closing textwriter effect
+            StartCoroutine(ClosingTextEffect());
         }
     }
-
 
     void FallHandler()
     {
@@ -83,9 +85,40 @@ public class TextHandler : MonoBehaviour
         else
         {
             EventsManager.Instance.gameEvents.WordMissed(TextToMatch);
-            // Handle the case when the word falls below the threshold
             Debug.Log("Word missed: " + TextToMatch);
-            Destroy(gameObject); // Destroy the GameObject if it falls below the threshold
+            Destroy(gameObject);
         }
+    }
+
+    private IEnumerator ClosingTextEffect()
+    {
+        _isAnimating = true; // Prevent updates during animation
+
+        float duration = 1f; // Animation duration in seconds
+        float elapsedTime = 0f;
+
+        Vector3 originalScale = rectTransform.localScale;
+        Color originalColor = textMeshPro.color;
+
+        while (elapsedTime < duration)
+        {
+            elapsedTime += Time.deltaTime;
+
+            // Scale down
+            float scale = Mathf.Lerp(1f, 0f, elapsedTime / duration);
+            rectTransform.localScale = originalScale * scale;
+
+            // Fade out
+            float alpha = Mathf.Lerp(1f, 0f, elapsedTime / duration);
+            textMeshPro.color = new Color(originalColor.r, originalColor.g, originalColor.b, alpha);
+
+            yield return null;
+        }
+
+        // Ensure the text is fully invisible and scaled down
+        rectTransform.localScale = Vector3.zero;
+        textMeshPro.color = new Color(originalColor.r, originalColor.g, originalColor.b, 0f);
+
+        Destroy(gameObject); // Destroy the GameObject after the animation
     }
 }

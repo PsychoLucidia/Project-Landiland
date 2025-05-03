@@ -1348,8 +1348,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 494.8201, y: 85.6913}
-  m_SizeDelta: {x: 989.61, y: 79.12399}
+  m_AnchoredPosition: {x: 492.946, y: 86.765}
+  m_SizeDelta: {x: 962.761, y: 76.977}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1026018076
 MonoBehaviour:
@@ -2064,7 +2064,8 @@ MonoBehaviour:
   _spawnXStartRange: {x: -350, y: 0}
   _spawnXEndRange: {x: 350, y: 0}
   _spawnYPosition: 100
-  _fallSpeed: 20
+  _minFallSpeed: 20
+  _maxFallSpeed: 40
 --- !u!1 &1559905548
 GameObject:
   m_ObjectHideFlags: 0

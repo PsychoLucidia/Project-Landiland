@@ -68,15 +68,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: Sample
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: cd10eb208f5e1b04eb5449e2550b482e, type: 2}
+  m_sharedMaterial: {fileID: -2382683249909429002, guid: cd10eb208f5e1b04eb5449e2550b482e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4278190080
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -93,8 +93,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 55
+  m_fontSizeBase: 55
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -149,7 +149,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ecdea1dbae0b184b895b8a33f7d66f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _rectTransform: {fileID: 0}
+  rectTransform: {fileID: 0}
   _colorHighlight:
     serializedVersion: 2
     rgba: 4342527
@@ -157,3 +157,20 @@ MonoBehaviour:
   _bottomThresholdY: -400
   TextToMatch: 
   textMeshPro: {fileID: 0}
+  data:
+    firstName: 
+    lastName: 
+    race: 
+    preferredRace: 
+    gotPreferredRace: 0
+    preferredBodyType: 
+    gotPreferredBodyType: 0
+    like1: 
+    otherLikes1: []
+    gotLike1: 0
+    like2: 
+    otherLikes2: []
+    gotLike2: 0
+    like3: 
+    otherLikes3: []
+    gotLike3: 0
