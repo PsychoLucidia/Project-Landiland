@@ -30,8 +30,8 @@ public class NPCRegistry : MonoBehaviour
 
     public void AddToQueueCompleted(NPCData npcData)
     {
-        Debug.Log("Adding to completed queue");
         _npcQueueCompleted.Enqueue(npcData);
+        Debug.Log("NPCRegistry(" + gameObject.name + "): Adding to completed queue. Count: " + _npcQueueCompleted.Count);
     }
 
     public NPCData RemoveFromQueue()
