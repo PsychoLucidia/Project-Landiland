@@ -25,5 +25,6 @@ public enum SimulationParts
     Prepare,
     Start,
     Compare,
-    End
+    End,
+    Results
 }

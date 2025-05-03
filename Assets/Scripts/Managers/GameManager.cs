@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -21,6 +22,8 @@ public class GameManager : MonoBehaviour
     public GameState CurrentGameState { get; private set; } = GameState.Menu;
 
     public int currentDay;
+
+    public int reputation = 100;
 
     [SerializeField] int difficultyModifier = 0;
 
@@ -82,6 +85,12 @@ public class GameManager : MonoBehaviour
         if (Instance != null) { Destroy(this); return; }
         Instance = this;
         DontDestroyOnLoad(this);
+    }
+
+    public void SetReputation(int rep)
+    {
+
+        reputation = Mathf.Clamp(reputation + rep, 0, 100);
     }
 }
 

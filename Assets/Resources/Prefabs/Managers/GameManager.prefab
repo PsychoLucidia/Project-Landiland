@@ -45,5 +45,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   currentDay: 0
+  reputation: 50
   difficultyModifier: 0
   numberOfNPCs: 4
