@@ -10,6 +10,7 @@ public class TextHandler : MonoBehaviour
 
     public string TextToMatch;
     public TextMeshProUGUI textMeshPro;
+    public NPCData data;
 
     void Awake()
     {
@@ -78,7 +79,7 @@ public class TextHandler : MonoBehaviour
         }
         else
         {
-            EventsManager.Instance.gameEvents.WordMissed(TextToMatch);   
+            EventsManager.Instance.gameEvents.WordMissed(TextToMatch);
             // Handle the case when the word falls below the threshold
             Debug.Log("Word missed: " + TextToMatch);
             Destroy(gameObject); // Destroy the GameObject if it falls below the threshold
