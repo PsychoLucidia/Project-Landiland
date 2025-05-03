@@ -330,6 +330,7 @@ GameObject:
   - component: {fileID: 193231503}
   - component: {fileID: 193231502}
   - component: {fileID: 193231501}
+  - component: {fileID: 193231504}
   m_Layer: 5
   m_Name: SwitchButtonForRightSide  (1)
   m_TagString: Untagged
@@ -399,7 +400,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 193231502}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1461031323}
+        m_TargetAssemblyTypeName: MatcherManager, Assembly-CSharp
+        m_MethodName: NextNPClistOne
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &193231502
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -438,6 +451,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 193231499}
   m_CullTransparentMesh: 1
+--- !u!114 &193231504
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 193231499}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8951eb6fd7e9b240a05bf0882e020ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _button: {fileID: 0}
 --- !u!1 &263408300
 GameObject:
   m_ObjectHideFlags: 0
@@ -1159,6 +1185,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 992888538}
+  - component: {fileID: 992888539}
+  - component: {fileID: 992888541}
+  - component: {fileID: 992888540}
   m_Layer: 5
   m_Name: ScrollRight
   m_TagString: Untagged
@@ -1192,6 +1221,53 @@ RectTransform:
   m_AnchoredPosition: {x: 453, y: -246.84274}
   m_SizeDelta: {x: 825.70996, y: 737.4705}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &992888539
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 992888537}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f1d175a5246ba14e8549cb40355efa0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _nameText: {fileID: 638541223}
+  _raceText: {fileID: 1259001233}
+  _preferredRaceText: {fileID: 1245827879}
+  _preferredBodyTypeText: {fileID: 476779841}
+  _likesText: {fileID: 1176857012}
+--- !u!225 &992888540
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 992888537}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
+--- !u!114 &992888541
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 992888537}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8a69ef194059b44eb37913b6c03479c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  canvasGroup: {fileID: 0}
+  rectTransform: {fileID: 0}
+  _openAnimationDuration: 0.5
+  _openAnimationType: 6
+  _closeAnimationDuration: 0.5
+  _closeAnimationType: 5
 --- !u!1 &1082712684
 GameObject:
   m_ObjectHideFlags: 0
@@ -1237,6 +1313,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1121313927}
+  - component: {fileID: 1121313928}
+  - component: {fileID: 1121313929}
+  - component: {fileID: 1121313930}
   m_Layer: 5
   m_Name: ScrollLeft
   m_TagString: Untagged
@@ -1270,6 +1349,53 @@ RectTransform:
   m_AnchoredPosition: {x: -453, y: -246.84274}
   m_SizeDelta: {x: 825.70996, y: 737.4705}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1121313928
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1121313926}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f1d175a5246ba14e8549cb40355efa0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _nameText: {fileID: 1255744150}
+  _raceText: {fileID: 913217318}
+  _preferredRaceText: {fileID: 1343566803}
+  _preferredBodyTypeText: {fileID: 1493431798}
+  _likesText: {fileID: 105857175}
+--- !u!114 &1121313929
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1121313926}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8a69ef194059b44eb37913b6c03479c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  canvasGroup: {fileID: 0}
+  rectTransform: {fileID: 0}
+  _openAnimationDuration: 0.5
+  _openAnimationType: 6
+  _closeAnimationDuration: 0.5
+  _closeAnimationType: 5
+--- !u!225 &1121313930
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1121313926}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1001 &1129377359
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2251,6 +2377,7 @@ GameObject:
   - component: {fileID: 1461031321}
   - component: {fileID: 1461031320}
   - component: {fileID: 1461031323}
+  - component: {fileID: 1461031324}
   m_Layer: 5
   m_Name: MatchITButton
   m_TagString: Untagged
@@ -2321,7 +2448,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1461031321}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1461031324}
+        m_TargetAssemblyTypeName: InterviewSceneButtonHelper, Assembly-CSharp
+        m_MethodName: ProceedMatchmaking
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1461031321
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2372,12 +2511,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aeeb9c7e8f4dd704190e6b78aab0b8e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  npcViewerMatch: {fileID: 0}
-  npcViewerMatch2: {fileID: 0}
+  npcViewerMatch: {fileID: 1121313928}
+  npcViewerMatch2: {fileID: 992888539}
   npcDataList: []
   npcDataList2: []
   _list1NPCIndex: 0
   _list2NPCIndex: 0
+  _currentPart: 0
+--- !u!114 &1461031324
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1461031318}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8951eb6fd7e9b240a05bf0882e020ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _button: {fileID: 0}
 --- !u!1001 &1491542251
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3117,6 +3270,7 @@ GameObject:
   - component: {fileID: 1984568032}
   - component: {fileID: 1984568031}
   - component: {fileID: 1984568030}
+  - component: {fileID: 1984568033}
   m_Layer: 5
   m_Name: 'SwitchButtonForRightSide '
   m_TagString: Untagged
@@ -3186,7 +3340,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1984568031}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1461031323}
+        m_TargetAssemblyTypeName: MatcherManager, Assembly-CSharp
+        m_MethodName: NextNPClistTwo
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1984568031
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3225,6 +3391,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1984568028}
   m_CullTransparentMesh: 1
+--- !u!114 &1984568033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1984568028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8951eb6fd7e9b240a05bf0882e020ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _button: {fileID: 0}
 --- !u!1 &2018990590
 GameObject:
   m_ObjectHideFlags: 0

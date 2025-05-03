@@ -40,6 +40,7 @@ public class NPCRegistry : MonoBehaviour
     {
         _npcMatches.Enqueue(npcMatchHolder);
         Debug.Log("NPCRegistry(" + gameObject.name + "): Adding to matches queue. Count: " + _npcMatches.Count);
+        Debug.Log("NPCRegistry(" + gameObject.name + "): Name 1: " + npcMatchHolder.data1.firstName + " Name 2: " + npcMatchHolder.data2.firstName);
     }
 
     public NPCData RemoveFromQueue()

@@ -6,13 +6,11 @@ public abstract class BaseUIAnimator : MonoBehaviour
     [SerializeField] protected RectTransform rectTransform;
     protected Vector3 originalPositionOnAwake;
 
-    
-
-    public virtual void Awake()
+    protected virtual void Awake()
     {
         rectTransform = GetComponent<RectTransform>();
         canvasGroup = GetComponent<CanvasGroup>();
-        originalPositionOnAwake = rectTransform.anchoredPosition;
+        originalPositionOnAwake = rectTransform.localPosition;
     }
 
     public abstract void Open();

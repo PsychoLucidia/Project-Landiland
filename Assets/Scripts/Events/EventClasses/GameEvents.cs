@@ -25,4 +25,6 @@ public class GameEvents
     // Matchmaking Game Events
     public event Action<bool> OnButtonToggle;
     public void ButtonToggle(bool toggle) => OnButtonToggle?.Invoke(toggle);
+    public event Action<bool> OnShowMatchmakingUI;
+    public void ShowMatchmakingUI(bool show) => OnShowMatchmakingUI?.Invoke(show);
 }
