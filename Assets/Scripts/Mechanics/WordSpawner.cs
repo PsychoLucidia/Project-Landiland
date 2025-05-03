@@ -3,14 +3,27 @@ using UnityEngine;
 
 public class WordSpawner : MonoBehaviour
 {
-    [SerializeField] List<string> _wordsToSpawn;
+    public static WordSpawner Instance { get; private set; }
+
     [SerializeField] GameObject _wordPrefab;
     [SerializeField] Vector2 _spawnXStartRange;
     [SerializeField] Vector2 _spawnXEndRange;
     [SerializeField] float _spawnYPosition = 400;
 
+
+    void Awake()
+    {
+        SingletonInit();
+    }
+
+    void SingletonInit()
+    {
+        if (Instance != null) { Destroy(gameObject); return; }
+        Instance = this;
+    }
+
     [ContextMenu("Spawn Word")]
-    public void SpawnWord()
+    public void SpawnWord(string word, NPCData npcData)
     {
         GameObject wordInstance = Instantiate(_wordPrefab, this.transform);
         RectTransform rt = wordInstance.GetComponent<RectTransform>();
@@ -18,7 +31,7 @@ public class WordSpawner : MonoBehaviour
         rt.localScale = new Vector3(1, 1, 1);
         TextHandler textHandler = wordInstance.GetComponent<TextHandler>();
 
-        textHandler.TextToMatch = _wordsToSpawn[0];
-        _wordsToSpawn.RemoveAt(0);
+        textHandler.TextToMatch = word;
+        textHandler.data = npcData;
     }
 }

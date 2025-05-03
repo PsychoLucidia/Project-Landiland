@@ -15,4 +15,8 @@ public class GameEvents
     public void WordCompleted(string word) => OnWordCompleted?.Invoke(word);
     public event Action<string> OnWordMissed;
     public void WordMissed(string word) => OnWordMissed?.Invoke(word);
+    public event Action<NPCData> OnUpdateNPCData;
+    public void UpdateNPCData(NPCData npcData) => OnUpdateNPCData?.Invoke(npcData);
+    public event Action<InterviewParts> OnUpdateInterviewPart;
+    public void UpdateInterviewPart(InterviewParts part) => OnUpdateInterviewPart?.Invoke(part);
 }

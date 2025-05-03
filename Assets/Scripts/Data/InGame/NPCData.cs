@@ -8,7 +8,7 @@ public class NPCData
     public string race;
 
     public string preferredRace;
-    public bool gotReference = false;
+    public bool gotPreferredRace = false;
 
     public string preferredBodyType;
     public bool gotPreferredBodyType = false;

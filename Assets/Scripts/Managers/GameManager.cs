@@ -17,12 +17,14 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
 
-    [SerializeField] GameState _currentGameState;
-    public GameState CurrentGameState
-    {
-        get => _currentGameState;
-        private set {}
-    }
+    public PauseState PauseState { get; private set; } = PauseState.Unpaused;
+    public GameState CurrentGameState { get; private set; } = GameState.Menu;
+
+    public int currentDay;
+
+    [SerializeField] int difficultyModifier = 0;
+
+    public int numberOfNPCs = 4;
 
     void Awake()
     {
@@ -45,23 +47,17 @@ public class GameManager : MonoBehaviour
         EM.gameEvents.OnGameStateChanged -= OnGameStateChanged;
     }
 
-    void OnDestroy()
-    {
-        var EM = EventsManager.Instance;
-        
-        EM.gameEvents.OnGamePause -= OnGamePause;
-        EM.gameEvents.OnGameStateChanged -= OnGameStateChanged;
-    }
-
     void OnGamePause(PauseState pauseState)
     {
         if (pauseState == PauseState.Paused)
         {
             Time.timeScale = 0f;
+            PauseState = PauseState.Paused;
         }
         else if (pauseState == PauseState.Unpaused)
         {
             Time.timeScale = 1f;
+            PauseState = PauseState.Unpaused;
         }
     }
 
