@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class SimulationHandler : MonoBehaviour
 {
@@ -11,6 +12,9 @@ public class SimulationHandler : MonoBehaviour
     [SerializeField] SimulationParts _currentPart;
 
     [SerializeField] List<int> _results = new();
+
+    [SerializeField] Sprite[] _successSprites;
+    [SerializeField] Sprite[] _failSprites;
     
     void Awake()
     {
@@ -82,7 +86,7 @@ public class SimulationHandler : MonoBehaviour
     IEnumerator StartCor()
     {
         _currentMatchHolder = NPCRegistry.Instance.RemoveFromMatches();
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(1f);
         EventsManager.Instance.gameEvents.UpdateSimulationPart(SimulationParts.Compare);
     }
 
@@ -101,6 +105,19 @@ public class SimulationHandler : MonoBehaviour
 
         _results.Add(total);
 
+        EventsManager.Instance.gameEvents.SendDateComparison(_currentMatchHolder.data1, _currentMatchHolder.data2);
+
+        yield return new WaitForSeconds(1f);
+
+        if (total > 0)
+        {
+            EventsManager.Instance.gameEvents.DateSuccess(_successSprites[Random.Range(0, _successSprites.Length)]);
+        }
+        else if (total < 0)
+        {
+            EventsManager.Instance.gameEvents.DateFailed(_failSprites[Random.Range(0, _failSprites.Length)]);
+        }
+
         yield return new WaitForSeconds(2f);
         EventsManager.Instance.gameEvents.UpdateSimulationPart(SimulationParts.End);
     }
@@ -112,7 +129,7 @@ public class SimulationHandler : MonoBehaviour
 
     IEnumerator EndCor()
     {
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(1.5f);
 
         if (NPCRegistry.Instance.NPCMatchesCount > 0)
         {
