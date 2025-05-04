@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class GameEvents
 {
@@ -31,4 +32,10 @@ public class GameEvents
     // Simulation Game Events
     public event Action<SimulationParts> OnUpdateSimulationPart;
     public void UpdateSimulationPart(SimulationParts part) => OnUpdateSimulationPart?.Invoke(part);
+    public event Action<Sprite> OnDateSuccess;
+    public void DateSuccess(Sprite image) => OnDateSuccess?.Invoke(image);
+    public event Action<Sprite> OnDateFailed;
+    public void DateFailed(Sprite image) => OnDateFailed?.Invoke(image);
+    public event Action<NPCData, NPCData> OnSendDateComparison;
+    public void SendDateComparison(NPCData npc1, NPCData npc2) => OnSendDateComparison?.Invoke(npc1, npc2);
 }
