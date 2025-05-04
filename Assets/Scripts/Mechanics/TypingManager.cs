@@ -151,7 +151,7 @@ public class TypingManager : MonoBehaviour
             NPCRegistry.Instance.AddToQueue(npcData);
         }
 
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(4f);
         EventsManager.Instance.gameEvents.UpdateInterviewPart(InterviewParts.Start);
     }
 
@@ -162,6 +162,9 @@ public class TypingManager : MonoBehaviour
 
     IEnumerator StartCor()
     {
+        _completedWords = 0;
+        _numberOfWords = 0;
+        
         _currentNPCData = NPCRegistry.Instance.RemoveFromQueue();
 
         EventsManager.Instance.gameEvents.UpdateNPCData(_currentNPCData);

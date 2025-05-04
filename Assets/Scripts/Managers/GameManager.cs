@@ -24,7 +24,8 @@ public class GameManager : MonoBehaviour
     public int currentDay;
 
     public int reputation = 100;
-
+    
+    [SerializeField] int _startingReputation = 100;
     [SerializeField] int difficultyModifier = 0;
 
     public int numberOfNPCs = 4;
@@ -40,6 +41,7 @@ public class GameManager : MonoBehaviour
 
         EM.gameEvents.OnGamePause += OnGamePause;
         EM.gameEvents.OnGameStateChanged += OnGameStateChanged;
+        EM.systemEvents.IsStartNewGame += StartNewGame;
     }
 
     void OnDisable()
@@ -48,6 +50,7 @@ public class GameManager : MonoBehaviour
         
         EM.gameEvents.OnGamePause -= OnGamePause;
         EM.gameEvents.OnGameStateChanged -= OnGameStateChanged;
+        EM.systemEvents.IsStartNewGame -= StartNewGame;
     }
 
     void OnGamePause(PauseState pauseState)
@@ -80,6 +83,12 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    void StartNewGame()
+    {
+        currentDay = 1;
+        reputation = _startingReputation;
+    }
+
     void SingletonInit()
     {
         if (Instance != null) { Destroy(this); return; }
@@ -89,7 +98,6 @@ public class GameManager : MonoBehaviour
 
     public void SetReputation(int rep)
     {
-
         reputation = Mathf.Clamp(reputation + rep, 0, 100);
     }
 }

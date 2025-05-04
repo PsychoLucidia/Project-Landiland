@@ -37,8 +37,8 @@ public class NPCViewer : MonoBehaviour
             if (pNPCData.gotLike3) like3 = pNPCData.like3;
         }
 
-        _nameText.text = "Name: " + pNPCData.firstName + " " + pNPCData.lastName;
-        _raceText.text = "Race: " + pNPCData.race;
+        _nameText.text = "Name:\n" + pNPCData.firstName + " " + pNPCData.lastName;
+        _raceText.text = "Race:\n" + pNPCData.race;
         
         if (pNPCData.gotPreferredRace) _preferredRaceText.text = "Preferred Race: " + pNPCData.preferredRace;
         else _preferredRaceText.text = "Preferred Race: ???";

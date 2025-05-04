@@ -22,6 +22,21 @@ public class NPCRegistry : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
+    void OnEnable()
+    {
+        EventsManager.Instance.systemEvents.IsStartNewGame += OnStartNewGame;
+    }
+
+    void OnDisable()
+    {
+        EventsManager.Instance.systemEvents.IsStartNewGame -= OnStartNewGame;
+    }
+
+    void OnDestroy()
+    {
+        EventsManager.Instance.systemEvents.IsStartNewGame -= OnStartNewGame;
+    }
+
     public int NPCQueueCount { get { return _npcQueue.Count; } }
     public int NPCQueueCompletedCount { get { return _npcQueueCompleted.Count; } }
     public int NPCMatchesCount { get { return _npcMatches.Count; } }
@@ -72,5 +87,11 @@ public class NPCRegistry : MonoBehaviour
         }
 
         return null;
+    }
+
+    void OnStartNewGame()
+    {
+        _npcQueue.Clear();
+        _npcQueueCompleted.Clear();
     }
 }

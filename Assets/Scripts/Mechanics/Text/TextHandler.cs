@@ -94,7 +94,7 @@ public class TextHandler : MonoBehaviour
     {
         _isAnimating = true; // Prevent updates during animation
 
-        float duration = 1f; // Animation duration in seconds
+        float duration = 0.5f; // Animation duration in seconds
         float elapsedTime = 0f;
 
         Vector3 originalScale = rectTransform.localScale;
@@ -105,7 +105,7 @@ public class TextHandler : MonoBehaviour
             elapsedTime += Time.deltaTime;
 
             // Scale down
-            float scale = Mathf.Lerp(1f, 0f, elapsedTime / duration);
+            float scale = Mathf.Lerp(1f, 3f, elapsedTime / duration);
             rectTransform.localScale = originalScale * scale;
 
             // Fade out

@@ -44,7 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9d3f9e28c6cd82459f0705340851073, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  currentDay: 0
+  currentDay: 1
   reputation: 50
   difficultyModifier: 0
   numberOfNPCs: 4

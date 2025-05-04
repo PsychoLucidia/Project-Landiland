@@ -403,6 +403,7 @@ MonoBehaviour:
   canvasGroup: {fileID: 0}
   rectTransform: {fileID: 0}
   originalPositionOnAwake: {x: 0, y: 0, z: 0}
+  _delay: 0
 --- !u!225 &4105178435113478390
 CanvasGroup:
   m_ObjectHideFlags: 0

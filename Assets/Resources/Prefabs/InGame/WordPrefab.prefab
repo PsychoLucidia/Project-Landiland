@@ -68,15 +68,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: Sample
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: cd10eb208f5e1b04eb5449e2550b482e, type: 2}
-  m_sharedMaterial: {fileID: -2382683249909429002, guid: cd10eb208f5e1b04eb5449e2550b482e, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: bd12b640442905b419ea4664ac828a3a, type: 2}
+  m_sharedMaterial: {fileID: -2382683249909429002, guid: bd12b640442905b419ea4664ac828a3a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -162,6 +162,7 @@ MonoBehaviour:
     lastName: 
     race: 
     preferredRace: 
+    otherPreferredRaces: []
     gotPreferredRace: 0
     preferredBodyType: 
     gotPreferredBodyType: 0
@@ -174,3 +175,6 @@ MonoBehaviour:
     like3: 
     otherLikes3: []
     gotLike3: 0
+    imageMale: {fileID: 0}
+    imageFemale: {fileID: 0}
+    imageOther: {fileID: 0}
