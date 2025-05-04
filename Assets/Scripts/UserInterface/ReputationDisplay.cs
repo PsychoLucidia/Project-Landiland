@@ -23,12 +23,12 @@ public class ReputationDisplay : MonoBehaviour
 
     void OnDisable()
     {
-
+        EventsManager.Instance.gameEvents.OnShowReputationText -= ShowUI;
     }
 
     void OnDestroy()
     {
-
+        EventsManager.Instance.gameEvents.OnShowReputationText -= ShowUI;
     }
 
     void ShowUI(bool show)
