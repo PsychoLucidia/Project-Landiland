@@ -13,6 +13,7 @@ public class GameSceneManagerHelper : MonoBehaviour
     {
         if (GameSceneManager.Instance != null)
         {
+
             GameSceneManager.Instance.LoadSceneAsync(sceneName);
         }
         else
