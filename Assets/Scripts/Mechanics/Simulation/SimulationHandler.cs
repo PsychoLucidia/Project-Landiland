@@ -148,6 +148,8 @@ public class SimulationHandler : MonoBehaviour
 
     IEnumerator ResultsCor()
     {
+        EventsManager.Instance.gameEvents.ShowReputationText(true);
+
         int loopCount = _results.Count;
         for (int i = 0; i < loopCount; i++)
         {
@@ -168,6 +170,7 @@ public class SimulationHandler : MonoBehaviour
         else
         {
             EventsManager.Instance.gameEvents.GameStateChanged(GameState.GameOver);
+            EventsManager.Instance.gameEvents.ShowReputationText(false);
         }
     }
 
