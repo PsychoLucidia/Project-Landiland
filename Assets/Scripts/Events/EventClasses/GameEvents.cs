@@ -38,4 +38,6 @@ public class GameEvents
     public void DateFailed(Sprite image) => OnDateFailed?.Invoke(image);
     public event Action<NPCData, NPCData> OnSendDateComparison;
     public void SendDateComparison(NPCData npc1, NPCData npc2) => OnSendDateComparison?.Invoke(npc1, npc2);
+    public event Action<bool> OnShowReputationText;
+    public void ShowReputationText(bool show) => OnShowReputationText?.Invoke(show);
 }
