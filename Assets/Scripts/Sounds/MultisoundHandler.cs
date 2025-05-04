@@ -24,7 +24,7 @@ public class MultisoundHandler : MonoBehaviour
         AudioSource[] audioSources = GetComponentsInChildren<AudioSource>();
         if (audioSources.Length == 0)
         {
-            Debug.Log($"MultisoundHandler :({gameObject.name}): ");
+            Debug.LogWarning("No AudioSource components found in children.");
             return null;
         }
         return audioSources;
