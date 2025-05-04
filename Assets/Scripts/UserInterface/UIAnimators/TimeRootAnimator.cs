@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class TimeRootAnimator : BaseUIAnimator
 {
+    [SerializeField] float _delay = 0f;
+
     protected override void Awake()
     {
         base.Awake();
@@ -19,8 +21,10 @@ public class TimeRootAnimator : BaseUIAnimator
 
         LeanTween.value(gameObject, (Vector3)rectTransform.anchoredPosition, originalPositionOnAwake, 2f)
             .setEase(LeanTweenType.easeOutCubic)
-            .setOnUpdate((Vector3 val) => { rectTransform.anchoredPosition = val; });
-        LeanTween.alphaCanvas(canvasGroup, 1f, 2f).setEase(LeanTweenType.easeOutCubic);
+            .setOnUpdate((Vector3 val) => { rectTransform.anchoredPosition = val; })
+            .setDelay(_delay);
+
+        LeanTween.alphaCanvas(canvasGroup, 1f, 2f).setEase(LeanTweenType.easeOutCubic).setDelay(_delay);
     }
 
     public override void Close()

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Kemonomimi
   m_EditorClassIdentifier: 
   raceName: Kemonomimi
+  otherPreferredRace: []
   firstName:
   - Nemosyne
   - Konichi
@@ -34,3 +35,4 @@ MonoBehaviour:
   bodyType: []
   raceImageMale: {fileID: 0}
   raceImageFemale: {fileID: 0}
+  raceImageOther: {fileID: 0}

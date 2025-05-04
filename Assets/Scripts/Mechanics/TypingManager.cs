@@ -65,13 +65,17 @@ public class TypingManager : MonoBehaviour
             raceData.lastName[Random.Range(0, raceData.lastName.Length)],
             raceData.raceName,
             DM.GetPreferredRace(),
+            DM.GetPreferredRaces(),
             DM.GetpreferredBodyType(),
             likes[0].like,
             likes[1].like,
             likes[2].like,
-            likes[0].otherLikes,
-            likes[1].otherLikes,
-            likes[2].otherLikes
+            DM.GetLikes(),
+            DM.GetLikes(),
+            DM.GetLikes(),
+            raceData.raceImageMale,
+            raceData.raceImageFemale,
+            raceData.raceImageOther
         );
 
         return npcData;

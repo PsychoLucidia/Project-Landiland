@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Kapre
   m_EditorClassIdentifier: 
   raceName: Kapre
+  otherPreferredRace: []
   firstName:
   - Marl
   - Wings
@@ -32,3 +33,4 @@ MonoBehaviour:
   bodyType: []
   raceImageMale: {fileID: 0}
   raceImageFemale: {fileID: 0}
+  raceImageOther: {fileID: 0}

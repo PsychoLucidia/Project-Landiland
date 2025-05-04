@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Centaur
   m_EditorClassIdentifier: 
   raceName: Centaur
+  otherPreferredRace: []
   firstName:
   - Alderin
   - Dorino
@@ -33,3 +34,4 @@ MonoBehaviour:
   - Masculine
   raceImageMale: {fileID: 0}
   raceImageFemale: {fileID: 0}
+  raceImageOther: {fileID: 0}

@@ -57,4 +57,44 @@ public class NPCDataManager : MonoBehaviour
     {
         return _preferredRace[Random.Range(0, _preferredRace.Length)];
     }
+
+    public string[] GetPreferredRaces()
+    {
+        int amount = Random.Range(3, 7);
+
+        string[] races = new string[amount];
+        List<string> racesList = new List<string>();
+        for (int i = 0; i < amount; i++)
+        {
+            do
+            {
+                races[i] = GetPreferredRace();
+            }
+            while (racesList.Contains(races[i]));
+
+            racesList.Add(races[i]);
+        }
+
+        return racesList.ToArray();
+    }
+
+    public string[] GetLikes()
+    {
+        int amount = Random.Range(3, 10);
+
+        string[] likes = new string[amount];
+        List<string> likesList = new List<string>();
+        for (int i = 0; i < amount; i++)
+        {
+            do
+            {
+                likes[i] = GetLikeData().like;
+            }
+            while (likesList.Contains(likes[i]));
+
+            likesList.Add(likes[i]);
+        }
+
+        return likesList.ToArray();
+    }
 }

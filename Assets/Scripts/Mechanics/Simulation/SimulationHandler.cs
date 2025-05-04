@@ -157,21 +157,30 @@ public class SimulationHandler : MonoBehaviour
     int CompareRace()
     {
         if (_currentMatchHolder.data1.preferredRace == _currentMatchHolder.data2.preferredRace) { return 10; }
-
-        return -5;
+        else
+        {
+            List<string> otherRaces1 = new(_currentMatchHolder.data2.otherPreferredRaces);
+            if (otherRaces1.Contains(_currentMatchHolder.data1.preferredRace)) { return 5; }
+            else { return -4; }
+        }
     }
 
     int CompareBodyType()
     {
         if (_currentMatchHolder.data1.gotPreferredBodyType.Equals("Masculine"))
         {
-            if (_currentMatchHolder.data2.gotPreferredBodyType.Equals("Feminine")) { return 5; }
-            else { return -5; }
+            if (_currentMatchHolder.data2.gotPreferredBodyType.Equals("Feminine")) { return 7; }
+            else { return -3; }
         }
         else if (_currentMatchHolder.data1.gotPreferredBodyType.Equals("Feminine"))
         {
-            if (_currentMatchHolder.data2.gotPreferredBodyType.Equals("Masculine")) { return 5; }
-            else { return -5; }
+            if (_currentMatchHolder.data2.gotPreferredBodyType.Equals("Masculine")) { return 7; }
+            else { return -3; }
+        }
+        else if (_currentMatchHolder.data1.gotPreferredBodyType.Equals("Androgynous"))
+        {
+            if (_currentMatchHolder.data2.gotPreferredBodyType.Equals("Androgynous")) { return 10; }
+            else if (_currentMatchHolder.data2.gotPreferredBodyType.Equals("Feminine") || _currentMatchHolder.data2.gotPreferredBodyType.Equals("Masculine")) { return 5; }
         }
         return 0;
     }
@@ -197,32 +206,32 @@ public class SimulationHandler : MonoBehaviour
             {
                 thisTotal += 10;
                 isSame = true;
-                break;
             }
-            else { thisTotal -= 7; }
         }
 
         if (!isSame)
         {
+            thisTotal -= 7;
+
             List<string> otherLikes1 = new List<string>(_currentMatchHolder.data2.otherLikes1);
-            if (otherLikes1.Contains(_currentMatchHolder.data1.like1)) { thisTotal += 5; }
+            if (otherLikes1.Contains(_currentMatchHolder.data1.like1)) { thisTotal += 6; }
             else
             {
-                thisTotal -= 3;
+                thisTotal -= 1;
             }
 
             List<string> otherLikes2 = new List<string>(_currentMatchHolder.data2.otherLikes2);
-            if (otherLikes2.Contains(_currentMatchHolder.data1.like2)) { thisTotal += 5; }
+            if (otherLikes2.Contains(_currentMatchHolder.data1.like2)) { thisTotal += 6; }
             else
             {
-                thisTotal -= 3;
+                thisTotal -= 1;
             }
 
             List<string> otherLikes3 = new List<string>(_currentMatchHolder.data2.otherLikes3);
-            if (otherLikes3.Contains(_currentMatchHolder.data1.like3)) { thisTotal += 5; }
+            if (otherLikes3.Contains(_currentMatchHolder.data1.like3)) { thisTotal += 6; }
             else
             {
-                thisTotal -= 3;
+                thisTotal -= 1;
             }
         }
 

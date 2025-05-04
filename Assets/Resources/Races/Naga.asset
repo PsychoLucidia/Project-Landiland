@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Naga
   m_EditorClassIdentifier: 
   raceName: Naga
+  otherPreferredRace: []
   firstName:
   - Til
   - Bun'o
@@ -30,3 +31,4 @@ MonoBehaviour:
   bodyType: []
   raceImageMale: {fileID: 0}
   raceImageFemale: {fileID: 0}
+  raceImageOther: {fileID: 0}

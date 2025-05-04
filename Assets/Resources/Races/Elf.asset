@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Elf
   m_EditorClassIdentifier: 
   raceName: Elf
+  otherPreferredRace: []
   firstName:
   - Aervynal
   - Lysiriel
@@ -33,3 +34,4 @@ MonoBehaviour:
   - Androgynous
   raceImageMale: {fileID: 0}
   raceImageFemale: {fileID: 0}
+  raceImageOther: {fileID: 0}

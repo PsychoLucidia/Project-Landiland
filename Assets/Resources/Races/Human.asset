@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Human
   m_EditorClassIdentifier: 
   raceName: Human
+  otherPreferredRace: []
   firstName:
   - John
   - Reginald
@@ -34,3 +35,4 @@ MonoBehaviour:
   - Feminine
   raceImageMale: {fileID: 0}
   raceImageFemale: {fileID: 0}
+  raceImageOther: {fileID: 0}

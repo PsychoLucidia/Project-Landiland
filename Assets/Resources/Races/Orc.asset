@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Orc
   m_EditorClassIdentifier: 
   raceName: Orc
+  otherPreferredRace: []
   firstName:
   - Thrumgak
   - Ghorvak
@@ -32,3 +33,4 @@ MonoBehaviour:
   bodyType: []
   raceImageMale: {fileID: 0}
   raceImageFemale: {fileID: 0}
+  raceImageOther: {fileID: 0}

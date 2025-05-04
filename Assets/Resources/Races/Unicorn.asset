@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Unicorn
   m_EditorClassIdentifier: 
   raceName: Unicorn
+  otherPreferredRace: []
   firstName:
   - Justeighn
   - Larucas
@@ -26,5 +27,6 @@ MonoBehaviour:
   - Otto
   - Dillano
   bodyType: []
-  raceImageMale: {fileID: 0}
-  raceImageFemale: {fileID: 0}
+  raceImageMale: {fileID: 6935268660203207246, guid: 9dd889cc097061d4a9b354001971509a, type: 3}
+  raceImageFemale: {fileID: 6935268660203207246, guid: 9dd889cc097061d4a9b354001971509a, type: 3}
+  raceImageOther: {fileID: -5313220950010244619, guid: f74a59eb6703184468c3a21cfb102fae, type: 3}

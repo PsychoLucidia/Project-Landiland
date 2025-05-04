@@ -5,14 +5,16 @@ using UnityEngine.UI;
 public class RaceData : ScriptableObject
 {
     public string raceName;
+    public string[] otherPreferredRace;
 
     public string[] firstName;
     public string[] lastName;
 
     public string[] bodyType;
 
-    public Image raceImageMale;
-    public Image raceImageFemale;
+    public Sprite raceImageMale;
+    public Sprite raceImageFemale;
+    public Sprite raceImageOther;
 
     void OnValidate()
     {

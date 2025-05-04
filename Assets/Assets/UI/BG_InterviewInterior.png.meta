@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 5c866c5069de25941a739e3e9705fb8d
+guid: ab7c76bba8caa064fb4db79546eab051
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5744223759769312108
-    second: InterviewBG_0
+      213: -632475894671096059
+    second: BG_InterviewInterior_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -72,7 +72,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 512
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -126,7 +126,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: InterviewBG_0
+      name: BG_InterviewInterior_0
       rect:
         serializedVersion: 2
         x: 0
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4946798bcea6840b0800000000000000
-      internalID: -5744223759769312108
+      spriteID: 507c129568ef837f0800000000000000
+      internalID: -632475894671096059
       vertices: []
       indices: 
       edges: []
@@ -160,7 +160,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      BG_InterviewInterior_0: -632475894671096059
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
