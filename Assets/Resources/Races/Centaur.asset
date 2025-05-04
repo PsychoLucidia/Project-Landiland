@@ -32,6 +32,6 @@ MonoBehaviour:
   - Braint
   bodyType:
   - Masculine
-  raceImageMale: {fileID: 0}
-  raceImageFemale: {fileID: 0}
-  raceImageOther: {fileID: 0}
+  raceImageMale: {fileID: 244313845079739302, guid: a2ea3ba5e6bdf2d4fa9b6ba1a244dbd4, type: 3}
+  raceImageFemale: {fileID: 244313845079739302, guid: a2ea3ba5e6bdf2d4fa9b6ba1a244dbd4, type: 3}
+  raceImageOther: {fileID: 244313845079739302, guid: a2ea3ba5e6bdf2d4fa9b6ba1a244dbd4, type: 3}

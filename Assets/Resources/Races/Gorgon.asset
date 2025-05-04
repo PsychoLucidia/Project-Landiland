@@ -26,6 +26,6 @@ MonoBehaviour:
   - Petris
   bodyType:
   - Feminine
-  raceImageMale: {fileID: 0}
-  raceImageFemale: {fileID: 0}
-  raceImageOther: {fileID: 0}
+  raceImageMale: {fileID: -1659789957921193003, guid: cf1354475e260a945aab1bfd23859064, type: 3}
+  raceImageFemale: {fileID: 2978990376601849781, guid: 20b96576b51340f4cbc8f44ea4d60219, type: 3}
+  raceImageOther: {fileID: 2978990376601849781, guid: 20b96576b51340f4cbc8f44ea4d60219, type: 3}

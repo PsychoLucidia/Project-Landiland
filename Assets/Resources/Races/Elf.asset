@@ -32,6 +32,6 @@ MonoBehaviour:
   - Demayo
   bodyType:
   - Androgynous
-  raceImageMale: {fileID: 0}
-  raceImageFemale: {fileID: 0}
-  raceImageOther: {fileID: 0}
+  raceImageMale: {fileID: 3493231450868674860, guid: 7a2ff0859f605be4f8e454bc74526b40, type: 3}
+  raceImageFemale: {fileID: 3493231450868674860, guid: 7a2ff0859f605be4f8e454bc74526b40, type: 3}
+  raceImageOther: {fileID: 3493231450868674860, guid: 7a2ff0859f605be4f8e454bc74526b40, type: 3}

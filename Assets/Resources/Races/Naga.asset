@@ -29,6 +29,6 @@ MonoBehaviour:
   - Hriloweras
   - Lotrallala
   bodyType: []
-  raceImageMale: {fileID: 0}
-  raceImageFemale: {fileID: 0}
-  raceImageOther: {fileID: 0}
+  raceImageMale: {fileID: 5073014709644753175, guid: 024cb1d6825266043ab103d09fd4d07f, type: 3}
+  raceImageFemale: {fileID: 5073014709644753175, guid: 024cb1d6825266043ab103d09fd4d07f, type: 3}
+  raceImageOther: {fileID: 5073014709644753175, guid: 024cb1d6825266043ab103d09fd4d07f, type: 3}

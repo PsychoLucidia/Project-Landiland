@@ -33,6 +33,6 @@ MonoBehaviour:
   - Kuni
   - Ranay
   bodyType: []
-  raceImageMale: {fileID: 0}
-  raceImageFemale: {fileID: 0}
-  raceImageOther: {fileID: 0}
+  raceImageMale: {fileID: -952034144817697438, guid: fa6a2ba399b4c1f468fb78943834a143, type: 3}
+  raceImageFemale: {fileID: -952034144817697438, guid: fa6a2ba399b4c1f468fb78943834a143, type: 3}
+  raceImageOther: {fileID: -952034144817697438, guid: fa6a2ba399b4c1f468fb78943834a143, type: 3}

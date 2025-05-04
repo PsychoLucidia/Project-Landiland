@@ -33,6 +33,6 @@ MonoBehaviour:
   bodyType:
   - Masculine
   - Feminine
-  raceImageMale: {fileID: 0}
-  raceImageFemale: {fileID: 0}
-  raceImageOther: {fileID: 0}
+  raceImageMale: {fileID: -1676585031704876078, guid: 6073d95cf245fc6448e70d1950d857b7, type: 3}
+  raceImageFemale: {fileID: -5073967621830943297, guid: d8a7884e38e29f548b9a438b46522285, type: 3}
+  raceImageOther: {fileID: -5073967621830943297, guid: d8a7884e38e29f548b9a438b46522285, type: 3}

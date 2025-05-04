@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 88c747be83b99aa488fbe4d4065f595d, type: 3}
-  m_Name: Vampire
+  m_Name: Mananaggal
   m_EditorClassIdentifier: 
-  raceName: Vampire
+  raceName: Mananaggal
   otherPreferredRace: []
   firstName:
   - Nhaireen
@@ -27,6 +27,6 @@ MonoBehaviour:
   - Gloria
   - Jadez
   bodyType: []
-  raceImageMale: {fileID: 0}
-  raceImageFemale: {fileID: 0}
-  raceImageOther: {fileID: 0}
+  raceImageMale: {fileID: 9197924133516057932, guid: cf39611ca3f3535409ba3ebf0666204f, type: 3}
+  raceImageFemale: {fileID: -1183836548468900113, guid: e4e3a888395ac404a97f37ab51ee584c, type: 3}
+  raceImageOther: {fileID: -1432277932692436993, guid: 52a3e13d2bb9ec941908969e0ab478c6, type: 3}
