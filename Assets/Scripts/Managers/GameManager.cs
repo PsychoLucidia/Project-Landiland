@@ -24,11 +24,21 @@ public class GameManager : MonoBehaviour
     public int currentDay;
 
     public int reputation = 100;
-    
-    [SerializeField] int _startingReputation = 100;
-    [SerializeField] int difficultyModifier = 0;
-
     public int numberOfNPCs = 4;
+    public int speedModifier;
+    
+    [Header("Game Settings")]
+    [SerializeField] int _startingReputation = 100;
+    [SerializeField] int startingNPCCount = 4;
+    
+    [Header("Difficulty Modifiers")]
+    [SerializeField] int daysUntilNPCIncrease = 3;
+    [SerializeField] int daysUntilTextSpeedIncrease = 5;
+
+    [Header("Debug")]
+    [SerializeField] int increaseNPCCount = 5;
+    [SerializeField] int increaseTextSpeed = 5;
+
 
     void Awake()
     {
@@ -41,6 +51,7 @@ public class GameManager : MonoBehaviour
 
         EM.gameEvents.OnGamePause += OnGamePause;
         EM.gameEvents.OnGameStateChanged += OnGameStateChanged;
+        EM.gameEvents.OnNextLevel += NextLevel;
         EM.systemEvents.IsStartNewGame += StartNewGame;
     }
 
@@ -50,7 +61,26 @@ public class GameManager : MonoBehaviour
         
         EM.gameEvents.OnGamePause -= OnGamePause;
         EM.gameEvents.OnGameStateChanged -= OnGameStateChanged;
+        EM.gameEvents.OnNextLevel -= NextLevel;
         EM.systemEvents.IsStartNewGame -= StartNewGame;
+    }
+
+    void NextLevel()
+    {
+        currentDay++;
+        increaseNPCCount++;
+        increaseTextSpeed++;
+
+        if (increaseNPCCount >= daysUntilNPCIncrease)
+        {
+            increaseNPCCount = 0;
+            numberOfNPCs += 2;
+        }
+        if (increaseTextSpeed >= daysUntilTextSpeedIncrease)
+        {
+            increaseTextSpeed = 0;
+            speedModifier++;
+        }
     }
 
     void OnGamePause(PauseState pauseState)
@@ -87,6 +117,10 @@ public class GameManager : MonoBehaviour
     {
         currentDay = 1;
         reputation = _startingReputation;
+        numberOfNPCs = startingNPCCount;
+        speedModifier = 0;
+        increaseNPCCount = 0;
+        increaseTextSpeed = 0;
     }
 
     void SingletonInit()
@@ -99,6 +133,14 @@ public class GameManager : MonoBehaviour
     public void SetReputation(int rep)
     {
         reputation = Mathf.Clamp(reputation + rep, 0, 100);
+    }
+
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            GameSceneManager.Instance.LoadSceneAsync("MainMenu");
+        }
     }
 }
 

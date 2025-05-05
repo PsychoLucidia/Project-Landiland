@@ -2064,7 +2064,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Name:\nSample
+  m_text: Name:\n
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: bd12b640442905b419ea4664ac828a3a, type: 2}
   m_sharedMaterial: {fileID: -2382683249909429002, guid: bd12b640442905b419ea4664ac828a3a, type: 2}
@@ -2819,7 +2819,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -274, y: 55.067}
+  m_AnchoredPosition: {x: -268.18, y: 0}
   m_SizeDelta: {x: 736.012, y: 803.236}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1272595017
@@ -4203,9 +4203,10 @@ MonoBehaviour:
   _wordPrefab: {fileID: 2954215918879589721, guid: bca2c708997a6b84d9e84985c1853dc8, type: 3}
   _spawnXStartRange: {x: -350, y: 0}
   _spawnXEndRange: {x: 350, y: 0}
-  _spawnYPosition: 0
+  _spawnYPosition: 40
   _minFallSpeed: 20
   _maxFallSpeed: 40
+  speedMultiplier: 1.25
 --- !u!1 &1553315263
 GameObject:
   m_ObjectHideFlags: 0

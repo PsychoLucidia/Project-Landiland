@@ -86,7 +86,7 @@ public class SimulationHandler : MonoBehaviour
     IEnumerator StartCor()
     {
         _currentMatchHolder = NPCRegistry.Instance.RemoveFromMatches();
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSeconds(0.5f);
         EventsManager.Instance.gameEvents.UpdateSimulationPart(SimulationParts.Compare);
     }
 
@@ -107,9 +107,9 @@ public class SimulationHandler : MonoBehaviour
 
         EventsManager.Instance.gameEvents.SendDateComparison(_currentMatchHolder.data1, _currentMatchHolder.data2);
 
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSeconds(2f);
 
-        if (total > 0)
+        if (total >= 0)
         {
             EventsManager.Instance.gameEvents.DateSuccess(_successSprites[Random.Range(0, _successSprites.Length)]);
         }
@@ -129,7 +129,7 @@ public class SimulationHandler : MonoBehaviour
 
     IEnumerator EndCor()
     {
-        yield return new WaitForSeconds(1.5f);
+        yield return new WaitForSeconds(0.5f);
 
         if (NPCRegistry.Instance.NPCMatchesCount > 0)
         {
@@ -165,7 +165,7 @@ public class SimulationHandler : MonoBehaviour
         {
             yield return new WaitForSeconds(2f);
             GameSceneManager.Instance.LoadSceneAsync("Typing");
-            GameManager.Instance.currentDay++;
+            EventsManager.Instance.gameEvents.NextLevel();
         }
         else
         {
@@ -176,7 +176,7 @@ public class SimulationHandler : MonoBehaviour
 
     int CompareRace()
     {
-        if (_currentMatchHolder.data1.preferredRace == _currentMatchHolder.data2.preferredRace) { return 10; }
+        if (_currentMatchHolder.data1.preferredRace == _currentMatchHolder.data2.race) { return 10; }
         else
         {
             List<string> otherRaces1 = new(_currentMatchHolder.data2.otherPreferredRaces);

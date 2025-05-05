@@ -11,6 +11,7 @@ public class WordSpawner : MonoBehaviour
     [SerializeField] float _spawnYPosition = 400;
     [SerializeField] float _minFallSpeed = 20f;
     [SerializeField] float _maxFallSpeed = 40f;
+    [SerializeField] float speedMultiplier = 2.25f;
 
 
     void Awake()
@@ -35,6 +36,6 @@ public class WordSpawner : MonoBehaviour
 
         textHandler.TextToMatch = word;
         textHandler.data = npcData;
-        textHandler.SetFallSpeed(Random.Range(_minFallSpeed, _maxFallSpeed));
+        textHandler.SetFallSpeed(Random.Range(_minFallSpeed * (1 + (speedMultiplier * GameManager.Instance.speedModifier)), _maxFallSpeed * (1 + (speedMultiplier * GameManager.Instance.speedModifier))));
     }
 }

@@ -8,6 +8,8 @@ public class GameEvents
     public void GamePause(PauseState pauseState) => OnGamePause?.Invoke(pauseState);
     public event Action<GameState> OnGameStateChanged;
     public void GameStateChanged(GameState gameState) => OnGameStateChanged?.Invoke(gameState);
+    public event Action OnNextLevel;
+    public void NextLevel() => OnNextLevel?.Invoke();
 
     // Typing Game Events
     public event Action<string> OnInputfieldTextChanged;

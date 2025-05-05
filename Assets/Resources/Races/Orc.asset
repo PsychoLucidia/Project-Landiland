@@ -31,6 +31,6 @@ MonoBehaviour:
   - Madheart
   - Digamo
   bodyType: []
-  raceImageMale: {fileID: -497160079829177676, guid: 5cafa3dbc77457446bfead64c773fc53, type: 3}
+  raceImageMale: {fileID: -5042076408299952283, guid: ea80b139d66f3bb448deff784053ae12, type: 3}
   raceImageFemale: {fileID: -497160079829177676, guid: 5cafa3dbc77457446bfead64c773fc53, type: 3}
   raceImageOther: {fileID: -497160079829177676, guid: 5cafa3dbc77457446bfead64c773fc53, type: 3}
