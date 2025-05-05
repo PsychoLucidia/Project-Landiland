@@ -22,6 +22,7 @@ MonoBehaviour:
   - Es'
   - Philipi
   - Rafael
+  - Regimosi
   lastName:
   - Boro
   - Ton
@@ -30,6 +31,7 @@ MonoBehaviour:
   - Serpiko
   - Philips
   - Salazar
+  - Mon
   bodyType: []
   raceImageMale: {fileID: -1947550864437491670, guid: ff126075eedc1f94a95b970f35500135, type: 3}
   raceImageFemale: {fileID: -1947550864437491670, guid: ff126075eedc1f94a95b970f35500135, type: 3}
