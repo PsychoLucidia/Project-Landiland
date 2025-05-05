@@ -1368,10 +1368,6 @@ PrefabInstance:
       propertyPath: m_text
       value: Evening
       objectReference: {fileID: 0}
-    - target: {fileID: 3702069721571995783, guid: 16418e390f69df44d931406519f35194, type: 3}
-      propertyPath: m_fontSize
-      value: 26.6
-      objectReference: {fileID: 0}
     - target: {fileID: 4534743661526390045, guid: 16418e390f69df44d931406519f35194, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5

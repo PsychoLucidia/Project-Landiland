@@ -1,8 +1,11 @@
 using UnityEngine;
 using TMPro;
+using System;
 
 public class NPCViewerMatch : MonoBehaviour
 {
+    public event Action<Sprite> OnImageChanged;
+
     [SerializeField] TextMeshProUGUI _nameText;
     [SerializeField] TextMeshProUGUI _raceText;
     [SerializeField] TextMeshProUGUI _preferredRaceText;
@@ -32,5 +35,18 @@ public class NPCViewerMatch : MonoBehaviour
         else _preferredBodyTypeText.text = "Preferred Body Type: ???";
         
         _likesText.text = $"Likes:\n{like1}\n{like2}\n{like3}";
+
+        if (pNPCData.preferredBodyType.Equals("Masculine"))
+        {
+            OnImageChanged?.Invoke(pNPCData.imageFemale);
+        }
+        else if (pNPCData.preferredBodyType.Equals("Feminine"))
+        {
+            OnImageChanged?.Invoke(pNPCData.imageMale);
+        }
+        else if (pNPCData.preferredBodyType.Equals("Androgynous"))
+        {
+            OnImageChanged?.Invoke(pNPCData.imageOther);
+        }
     }
 }

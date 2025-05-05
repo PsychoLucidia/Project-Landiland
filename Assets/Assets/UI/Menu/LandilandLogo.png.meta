@@ -135,6 +135,32 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -459,7 +485,21 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      LandilandLogo_0: -7158093313256702219
+      LandilandLogo_1: -4542570495113917106
+      LandilandLogo_10: -4813609503248982231
+      LandilandLogo_11: 820567724218467368
+      LandilandLogo_12: 9034144648637436867
+      LandilandLogo_13: 4923430808881294893
+      LandilandLogo_2: 8961914184930217089
+      LandilandLogo_3: -8840837309716840514
+      LandilandLogo_4: -1848678184337206746
+      LandilandLogo_5: -3345419266851510620
+      LandilandLogo_6: -5327718135386520344
+      LandilandLogo_7: 5664280755641184577
+      LandilandLogo_8: 9219971830351703004
+      LandilandLogo_9: -2512373978937878666
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
