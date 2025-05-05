@@ -31,6 +31,6 @@ MonoBehaviour:
   - Philips
   - Salazar
   bodyType: []
-  raceImageMale: {fileID: 0}
-  raceImageFemale: {fileID: 0}
-  raceImageOther: {fileID: 0}
+  raceImageMale: {fileID: -1947550864437491670, guid: ff126075eedc1f94a95b970f35500135, type: 3}
+  raceImageFemale: {fileID: -1947550864437491670, guid: ff126075eedc1f94a95b970f35500135, type: 3}
+  raceImageOther: {fileID: -1947550864437491670, guid: ff126075eedc1f94a95b970f35500135, type: 3}
