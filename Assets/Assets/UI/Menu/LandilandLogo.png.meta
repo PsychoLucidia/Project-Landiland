@@ -44,9 +44,6 @@ TextureImporter:
   - first:
       213: 4923430808881294893
     second: LandilandLogo_13
-  - first:
-      213: 7022102925203613399
-    second: LandilandLogo_14
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -145,10 +142,10 @@ TextureImporter:
       name: LandilandLogo_0
       rect:
         serializedVersion: 2
-        x: 1922
-        y: 942
-        width: 477
-        height: 518
+        x: 1918
+        y: 1142
+        width: 485
+        height: 526
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -167,10 +164,10 @@ TextureImporter:
       name: LandilandLogo_1
       rect:
         serializedVersion: 2
-        x: 2255
-        y: 1354
-        width: 661
-        height: 567
+        x: 2251
+        y: 1554
+        width: 669
+        height: 575
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -189,10 +186,10 @@ TextureImporter:
       name: LandilandLogo_2
       rect:
         serializedVersion: 2
-        x: 2776
-        y: 948
-        width: 254
-        height: 509
+        x: 2772
+        y: 1148
+        width: 262
+        height: 517
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -211,10 +208,10 @@ TextureImporter:
       name: LandilandLogo_3
       rect:
         serializedVersion: 2
-        x: 332
-        y: 770
-        width: 548
-        height: 519
+        x: 328
+        y: 970
+        width: 556
+        height: 527
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -233,10 +230,10 @@ TextureImporter:
       name: LandilandLogo_4
       rect:
         serializedVersion: 2
-        x: 932
-        y: 846
-        width: 428
-        height: 398
+        x: 928
+        y: 1046
+        width: 436
+        height: 406
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -255,10 +252,10 @@ TextureImporter:
       name: LandilandLogo_5
       rect:
         serializedVersion: 2
-        x: 1394
-        y: 899
-        width: 511
-        height: 404
+        x: 1390
+        y: 1099
+        width: 519
+        height: 412
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -277,10 +274,10 @@ TextureImporter:
       name: LandilandLogo_6
       rect:
         serializedVersion: 2
-        x: 2471
-        y: 956
-        width: 246
-        height: 384
+        x: 2467
+        y: 1156
+        width: 254
+        height: 392
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -299,10 +296,10 @@ TextureImporter:
       name: LandilandLogo_7
       rect:
         serializedVersion: 2
-        x: 3084
-        y: 919
-        width: 425
-        height: 392
+        x: 3080
+        y: 1119
+        width: 433
+        height: 400
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -321,10 +318,10 @@ TextureImporter:
       name: LandilandLogo_8
       rect:
         serializedVersion: 2
-        x: 3562
-        y: 856
-        width: 483
-        height: 412
+        x: 3558
+        y: 1056
+        width: 491
+        height: 420
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -343,10 +340,10 @@ TextureImporter:
       name: LandilandLogo_9
       rect:
         serializedVersion: 2
-        x: 4123
-        y: 779
-        width: 496
-        height: 495
+        x: 4119
+        y: 979
+        width: 504
+        height: 503
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -365,10 +362,10 @@ TextureImporter:
       name: LandilandLogo_10
       rect:
         serializedVersion: 2
-        x: 1809
-        y: 469
-        width: 668
-        height: 421
+        x: 1805
+        y: 562
+        width: 676
+        height: 432
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -387,10 +384,10 @@ TextureImporter:
       name: LandilandLogo_11
       rect:
         serializedVersion: 2
-        x: 2142
-        y: 803
-        width: 96
-        height: 90
+        x: 2450
+        y: 851
+        width: 83
+        height: 91
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -409,10 +406,10 @@ TextureImporter:
       name: LandilandLogo_12
       rect:
         serializedVersion: 2
-        x: 2454
-        y: 758
-        width: 75
-        height: 83
+        x: 2472
+        y: 685
+        width: 170
+        height: 194
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -431,10 +428,10 @@ TextureImporter:
       name: LandilandLogo_13
       rect:
         serializedVersion: 2
-        x: 2690
-        y: 551
-        width: 697
-        height: 344
+        x: 2686
+        y: 644
+        width: 705
+        height: 352
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -445,28 +442,6 @@ TextureImporter:
       bones: []
       spriteID: d2e65973c3a835440800000000000000
       internalID: 4923430808881294893
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: LandilandLogo_14
-      rect:
-        serializedVersion: 2
-        x: 2476
-        y: 592
-        width: 162
-        height: 186
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7d62ef0e765837160800000000000000
-      internalID: 7022102925203613399
       vertices: []
       indices: 
       edges: []
