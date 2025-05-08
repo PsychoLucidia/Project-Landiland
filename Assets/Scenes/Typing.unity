@@ -4206,7 +4206,7 @@ MonoBehaviour:
   _spawnYPosition: 40
   _minFallSpeed: 20
   _maxFallSpeed: 40
-  speedMultiplier: 1.25
+  speedMultiplier: 1.1
 --- !u!1 &1553315263
 GameObject:
   m_ObjectHideFlags: 0

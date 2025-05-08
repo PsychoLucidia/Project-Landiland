@@ -216,6 +216,7 @@ GameObject:
   - component: {fileID: 3036639984443452557}
   - component: {fileID: 6613807991520942759}
   - component: {fileID: 2588738167378448593}
+  - component: {fileID: 2401759838077090008}
   m_Layer: 5
   m_Name: Current Day
   m_TagString: Untagged
@@ -341,6 +342,19 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &2401759838077090008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3255323917077924013}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef5bdbd166f908e4081f69f555c0caad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _dayText: {fileID: 2588738167378448593}
 --- !u!1 &4164755707175004750
 GameObject:
   m_ObjectHideFlags: 0

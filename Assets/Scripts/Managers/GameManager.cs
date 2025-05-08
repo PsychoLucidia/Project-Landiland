@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 /*
  * CLASS NAME: GameManager
@@ -139,6 +140,7 @@ public class GameManager : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Escape))
         {
+            if (SceneManager.GetSceneByName("MainMenu").isLoaded) return;
             GameSceneManager.Instance.LoadSceneAsync("MainMenu");
         }
     }

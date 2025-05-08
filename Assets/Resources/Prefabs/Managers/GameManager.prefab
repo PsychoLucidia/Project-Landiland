@@ -46,7 +46,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currentDay: 1
   reputation: 50
-  _startingReputation: 50
-  difficultyModifier: 0
-  startingNPCCount: 4
   numberOfNPCs: 4
+  speedModifier: 0
+  _startingReputation: 50
+  startingNPCCount: 4
+  daysUntilNPCIncrease: 3
+  daysUntilTextSpeedIncrease: 2
+  increaseNPCCount: 5
+  increaseTextSpeed: 5
