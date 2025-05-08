@@ -62,7 +62,7 @@ public class NPCDataManager : MonoBehaviour
 
     public string[] GetPreferredRaces()
     {
-        int amount = Random.Range(7, 14);
+        int amount = Random.Range(3, 7);
         List<string> shuffledRaces = _preferredRace.OrderBy(x => Random.value).ToList();
         
         return shuffledRaces.Take(amount).ToArray();
