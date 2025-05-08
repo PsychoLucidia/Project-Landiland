@@ -112,11 +112,11 @@ public class SimulationHandler : MonoBehaviour
 
         yield return new WaitForSeconds(2f);
 
-        if (total >= 0)
+        if (total > 0)
         {
             EventsManager.Instance.gameEvents.DateSuccess(_successSprites[Random.Range(0, _successSprites.Length)]);
         }
-        else if (total < 0)
+        else if (total <= 0)
         {
             EventsManager.Instance.gameEvents.DateFailed(_failSprites[Random.Range(0, _failSprites.Length)]);
         }
@@ -183,8 +183,8 @@ public class SimulationHandler : MonoBehaviour
         else
         {
             List<string> otherRaces1 = new(_currentMatchHolder.data2.otherPreferredRaces);
-            if (otherRaces1.Contains(_currentMatchHolder.data1.preferredRace)) { return 5; }
-            else { return -2; }
+            if (otherRaces1.Contains(_currentMatchHolder.data1.preferredRace)) { return 4; }
+            else { return -3; }
         }
     }
 
@@ -194,8 +194,8 @@ public class SimulationHandler : MonoBehaviour
         else
         {
             List<string> otherRaces2 = new(_currentMatchHolder.data1.otherPreferredRaces);
-            if (otherRaces2.Contains(_currentMatchHolder.data2.preferredRace)) { return 5; }
-            else { return -2; }
+            if (otherRaces2.Contains(_currentMatchHolder.data2.preferredRace)) { return 4; }
+            else { return -3; }
         }
     }
 
@@ -214,7 +214,7 @@ public class SimulationHandler : MonoBehaviour
         else if (_currentMatchHolder.data1.gotPreferredBodyType.Equals("Androgynous"))
         {
             if (_currentMatchHolder.data2.gotPreferredBodyType.Equals("Androgynous")) { return 8; }
-            else if (_currentMatchHolder.data2.gotPreferredBodyType.Equals("Feminine") || _currentMatchHolder.data2.gotPreferredBodyType.Equals("Masculine")) { return 3; }
+            else if (_currentMatchHolder.data2.gotPreferredBodyType.Equals("Feminine") || _currentMatchHolder.data2.gotPreferredBodyType.Equals("Masculine")) { return 5; }
         }
         return 0;
     }
@@ -234,7 +234,7 @@ public class SimulationHandler : MonoBehaviour
         else if (_currentMatchHolder.data2.gotPreferredBodyType.Equals("Androgynous"))
         {
             if (_currentMatchHolder.data1.gotPreferredBodyType.Equals("Androgynous")) { return 5; }
-            else if (_currentMatchHolder.data1.gotPreferredBodyType.Equals("Feminine") || _currentMatchHolder.data1.gotPreferredBodyType.Equals("Masculine")) { return 3; }
+            else if (_currentMatchHolder.data1.gotPreferredBodyType.Equals("Feminine") || _currentMatchHolder.data1.gotPreferredBodyType.Equals("Masculine")) { return 5; }
         }
         return 0;
     }
@@ -258,14 +258,14 @@ public class SimulationHandler : MonoBehaviour
         {
             if (like2.Contains(like))
             {
-                thisTotal += 8;
+                thisTotal += 6;
                 isSame = true;
             }
         }
 
         if (!isSame)
         {
-            thisTotal -= 6;
+            thisTotal -= 3;
 
             List<string> otherLikes1 = new List<string>(_currentMatchHolder.data2.otherLikes1);
             if (otherLikes1.Contains(_currentMatchHolder.data1.like1)) { thisTotal += 3; }
@@ -311,14 +311,14 @@ public class SimulationHandler : MonoBehaviour
         {
             if (like2.Contains(like))
             {
-                thisTotal += 8;
+                thisTotal += 6;
                 isSame = true;
             }
         }
 
         if (!isSame)
         {
-            thisTotal -= 6;
+            thisTotal -= 3;
 
             List<string> otherLikes1 = new List<string>(_currentMatchHolder.data1.otherLikes1);
             if (otherLikes1.Contains(_currentMatchHolder.data2.like1)) { thisTotal += 3; }
