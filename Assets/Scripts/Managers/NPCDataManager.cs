@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 [DefaultExecutionOrder(-100)]
 public class NPCDataManager : MonoBehaviour
@@ -60,41 +62,39 @@ public class NPCDataManager : MonoBehaviour
 
     public string[] GetPreferredRaces()
     {
-        int amount = Random.Range(3, 7);
-
-        string[] races = new string[amount];
-        List<string> racesList = new List<string>();
-        for (int i = 0; i < amount; i++)
-        {
-            do
-            {
-                races[i] = GetPreferredRace();
-            }
-            while (racesList.Contains(races[i]));
-
-            racesList.Add(races[i]);
-        }
-
-        return racesList.ToArray();
+        int amount = Random.Range(7, 14);
+        List<string> shuffledRaces = _preferredRace.OrderBy(x => Random.value).ToList();
+        
+        return shuffledRaces.Take(amount).ToArray();
     }
 
     public string[] GetLikes()
     {
-        int amount = Random.Range(3, 10);
+        int amount = Random.Range(7, 14);
+        List<string> likes = new List<string>();
 
-        string[] likes = new string[amount];
-        List<string> likesList = new List<string>();
-        for (int i = 0; i < amount; i++)
+        foreach (var like in _likeData)
         {
-            do
-            {
-                likes[i] = GetLikeData().like;
-            }
-            while (likesList.Contains(likes[i]));
-
-            likesList.Add(likes[i]);
+            likes.Add(like.like);
         }
 
-        return likesList.ToArray();
+        List<string> shuffledLikes = likes.ToList().OrderBy(x => Random.value).ToList();
+
+        return shuffledLikes.Take(amount).ToArray();
+    }
+
+    public string[] GetMainLikes()
+    {
+        int amount = 3;
+        List<string> likes = new List<string>();
+
+        foreach (var like in _likeData)
+        {
+            likes.Add(like.like);
+        }
+
+        List<string> shuffledLikes = likes.ToList().OrderBy(x => Random.value).ToList();
+
+        return shuffledLikes.Take(amount).ToArray();
     }
 }

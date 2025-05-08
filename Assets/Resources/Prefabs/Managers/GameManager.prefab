@@ -52,5 +52,5 @@ MonoBehaviour:
   startingNPCCount: 4
   daysUntilNPCIncrease: 3
   daysUntilTextSpeedIncrease: 2
-  increaseNPCCount: 5
-  increaseTextSpeed: 5
+  increaseNPCCount: 0
+  increaseTextSpeed: 0

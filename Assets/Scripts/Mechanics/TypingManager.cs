@@ -11,6 +11,8 @@ public class TypingManager : MonoBehaviour
 
     [SerializeField] InterviewParts _interviewPart = InterviewParts.None;
 
+    private RaceData _raceData;
+
     void Start()
     {
         EventsManager.Instance.gameEvents.UpdateInterviewPart(InterviewParts.Prepare);
@@ -45,19 +47,7 @@ public class TypingManager : MonoBehaviour
         var DM = NPCDataManager.Instance;
 
         RaceData raceData = DM.GetRaceData();
-        LikeData[] likes = new LikeData[3];
-        List<LikeData> selectedLikes = new List<LikeData>();
-
-        for (int i = 0; i < 3; i++)
-        {
-            do
-            {
-                likes[i] = DM.GetLikeData();
-            }
-            while (selectedLikes.Contains(likes[i]));
-
-            selectedLikes.Add(likes[i]);
-        }
+        string[] likes = DM.GetMainLikes();
 
         NPCData npcData = new NPCData
         (
@@ -67,9 +57,9 @@ public class TypingManager : MonoBehaviour
             DM.GetPreferredRace(),
             DM.GetPreferredRaces(),
             DM.GetpreferredBodyType(),
-            likes[0].like,
-            likes[1].like,
-            likes[2].like,
+            likes[0],
+            likes[1],
+            likes[2],
             DM.GetLikes(),
             DM.GetLikes(),
             DM.GetLikes(),

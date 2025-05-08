@@ -26,10 +26,24 @@ public class InputFieldTypeHandler : MonoBehaviour
         EventsManager.Instance.systemEvents.RemoveInputFieldText -= RemoveInputFieldText;
     }
 
+    /// <summary>
+    /// Broadcasts the input field's text to either the RemoveInputFieldText
+    /// or InputfieldTextChanged event.
+    /// </summary>
+    /// <remarks>
+    /// If the input field is empty or contains only a space, the RemoveInputFieldText event is triggered.
+    /// Otherwise, the InputfieldTextChanged event is triggered with the input field's text as the argument.
+    /// </remarks>
     public void BroadcastInputFieldText()
     {
-        // Trigger the event for input field text change
-        EventsManager.Instance.gameEvents.InputfieldTextChanged(_inputField.text);
+        if (_inputField.Equals(" "))
+        {
+            RemoveInputFieldText();
+        }
+        else
+        {
+            EventsManager.Instance.gameEvents.InputfieldTextChanged(_inputField.text);
+        }
     }
 
     void RemoveInputFieldText()

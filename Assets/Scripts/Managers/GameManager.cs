@@ -15,6 +15,7 @@ using UnityEngine.SceneManagement;
  * Author: PsychoLucidia
  */
 
+[DefaultExecutionOrder(-99)]
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
@@ -27,6 +28,8 @@ public class GameManager : MonoBehaviour
     public int reputation = 100;
     public int numberOfNPCs = 4;
     public int speedModifier;
+
+    private bool _isGameLoading;
     
     [Header("Game Settings")]
     [SerializeField] int _startingReputation = 100;
@@ -40,7 +43,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] int increaseNPCCount = 5;
     [SerializeField] int increaseTextSpeed = 5;
 
-
+    #region Unity Lifecycle Methods
     void Awake()
     {
         SingletonInit();
@@ -54,6 +57,7 @@ public class GameManager : MonoBehaviour
         EM.gameEvents.OnGameStateChanged += OnGameStateChanged;
         EM.gameEvents.OnNextLevel += NextLevel;
         EM.systemEvents.IsStartNewGame += StartNewGame;
+        EM.systemEvents.IsGameLoading += OnGameLoading;
     }
 
     void OnDisable()
@@ -64,26 +68,32 @@ public class GameManager : MonoBehaviour
         EM.gameEvents.OnGameStateChanged -= OnGameStateChanged;
         EM.gameEvents.OnNextLevel -= NextLevel;
         EM.systemEvents.IsStartNewGame -= StartNewGame;
+        EM.systemEvents.IsGameLoading -= OnGameLoading;
     }
 
-    void NextLevel()
+    void Update()
     {
-        currentDay++;
-        increaseNPCCount++;
-        increaseTextSpeed++;
-
-        if (increaseNPCCount >= daysUntilNPCIncrease)
+        if (Input.GetKeyDown(KeyCode.Escape))
         {
-            increaseNPCCount = 0;
-            numberOfNPCs += 2;
-        }
-        if (increaseTextSpeed >= daysUntilTextSpeedIncrease)
-        {
-            increaseTextSpeed = 0;
-            speedModifier++;
+            if (SceneManager.GetSceneByName("MainMenu").isLoaded || _isGameLoading) return;
+            GameSceneManager.Instance.LoadSceneAsync("MainMenu");
         }
     }
+    #endregion
 
+    void SingletonInit()
+    {
+        if (Instance != null) { Destroy(this); return; }
+        Instance = this;
+        DontDestroyOnLoad(this);
+    }
+
+    public void SetReputation(int rep)
+    {
+        reputation = Mathf.Clamp(reputation + rep, 0, 100);
+    }
+
+    #region Event Callbacks
     void OnGamePause(PauseState pauseState)
     {
         if (pauseState == PauseState.Paused)
@@ -114,6 +124,24 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    void NextLevel()
+    {
+        currentDay++;
+        increaseNPCCount++;
+        increaseTextSpeed++;
+
+        if (increaseNPCCount >= daysUntilNPCIncrease)
+        {
+            increaseNPCCount = 0;
+            numberOfNPCs += 2;
+        }
+        if (increaseTextSpeed >= daysUntilTextSpeedIncrease)
+        {
+            increaseTextSpeed = 0;
+            speedModifier++;
+        }
+    }
+
     void StartNewGame()
     {
         currentDay = 1;
@@ -124,26 +152,11 @@ public class GameManager : MonoBehaviour
         increaseTextSpeed = 0;
     }
 
-    void SingletonInit()
+    void OnGameLoading(bool isLoading)
     {
-        if (Instance != null) { Destroy(this); return; }
-        Instance = this;
-        DontDestroyOnLoad(this);
+        _isGameLoading = isLoading;
     }
-
-    public void SetReputation(int rep)
-    {
-        reputation = Mathf.Clamp(reputation + rep, 0, 100);
-    }
-
-    void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.Escape))
-        {
-            if (SceneManager.GetSceneByName("MainMenu").isLoaded) return;
-            GameSceneManager.Instance.LoadSceneAsync("MainMenu");
-        }
-    }
+    #endregion
 }
 
 public enum GameState
